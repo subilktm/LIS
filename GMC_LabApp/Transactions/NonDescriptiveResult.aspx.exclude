@@ -1,0 +1,126 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="NonDescriptiveResult.aspx.cs" Inherits="Transactions_NonDescriptiveResult" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+    <link href="../Style/MyStyle.css" rel="stylesheet" type="text/css" />
+    <link href="../Style/lab_master.css" rel="stylesheet" type="text/css" />
+    <title>GMC LABORATORY</title>
+   <script type="text/javascript">
+       function verify() {
+           var hod = document.getElementById('<%= hdHod.ClientID %>');
+           if (hod.value == '0') {
+               return confirm('Do You want to verify this service?');
+           }
+           else {
+               return confirm('Do You want to verify this service?');
+           }
+       }
+      
+   </script>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div class="text">
+    <center>
+        <table width="100%">
+        <tr>
+            <td class="heading">
+            <asp:Label ID="lblHeader" runat="server" Text="LABORATORY TEST RESULT VERIFICATION"></asp:Label>
+            </td>
+        </tr>
+        <tr><td class="msg"><asp:Label ID="lblMessage" runat="server"></asp:Label></td></tr>
+        <tr>
+            <td>
+             <table style="text-align:left; width:90%; border:1px solid gray;" >
+            <tr><td style="width:22.5%"><b>Patient Name</b></td><td style="width:22.5%"><b>
+            <asp:Label ID="lblVisitNoHeader" runat="server" Text="Visit No"></asp:Label></b></td><td style="width:22.5%"><b>Doctor</b></td><td style="width:22.5%"><b>
+            <asp:Label ID="lblVisitDateHeader" runat="server" Text="Visit Date"></asp:Label></b></td></tr>
+            <tr><td><asp:Label ID="lblpname" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lblvisitid" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lbldoctor" runat="server"></asp:Label></td>
+            <td> <asp:Label ID="lblvisitdate" runat="server"></asp:Label></td></tr>
+            <tr><td><b>Hospital No</b></td><td><b>Lab Id</b></td><td><b>Company</b></td><td><b>Sample Id</b></td></tr>
+            <tr><td><asp:Label ID="lblHospitalNo" runat="server"></asp:Label></td>
+            <td> <asp:Label ID="lblRequestNo" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lblcompany" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lblSampleId" runat="server"></asp:Label></td></tr>
+            </table>
+            </td>
+        </tr>
+        <tr><td align="right" style="padding-right:5%">
+         <br />
+            
+            </td></tr>
+            <tr>
+            <td align="center">
+            <div>
+
+      <table class='tblrpt' cellspacing="0">
+                <tr style=" vertical-align:top;"><th>Description</th><th style="width:250px;">Obs. Val</th><th style="width:100px;">Unit</th><th style="width:250px;">Range</th><th style="width:100px;">Device</th></tr>
+                <asp:Repeater ID="rptNonDescriptive" runat="server">
+                <ItemTemplate>
+                <tr><td colspan="5" class='category'>
+                    <asp:Label ID="lblCategory" runat="server" Text='<%# Eval("category_name")%>'></asp:Label>
+                       <asp:HiddenField ID="hdCategoryId" runat="server" Value='<%# Eval("category_id")%>' />
+                </td></tr>
+                <tr><td colspan="5">
+                <asp:Repeater ID="rptInner" runat="server">
+                <ItemTemplate>
+                
+                <tr><td style="text-align:right; width:200px">
+                    <asp:HiddenField ID="hdDescId" runat="server" Value='<%# Eval("desc_id")%>' />
+                    <asp:Label ID="lblDescription" runat="server" Text='<%# Eval("description")%>'></asp:Label>
+                </td>
+                <td>
+                
+                <asp:TextBox ID="txtObservedVal" runat="server" Text='<%# Eval("result")%>' Width="98%"></asp:TextBox>
+                </td>
+                <td>
+                    &nbsp;<asp:Label ID="lblUnit" runat="server" Text='<%# Eval("unit")%>'></asp:Label>
+                </td>
+                <td>
+                    &nbsp;<asp:Label ID="lblRange" runat="server" Text='<%# Eval("range")%>'></asp:Label>
+                </td>
+                <td>
+                   &nbsp;<%# Eval("device")%></td>
+                </tr>
+                </ItemTemplate>
+                </asp:Repeater>
+                </td></tr>
+                </ItemTemplate>
+                </asp:Repeater>
+                <tr><td colspan="5" style="border:none">
+                  <div id="dvRemark" runat="server" align="right" style="height:auto; vertical-align:top">
+                <table style="width:50%">
+                 <tr><td style="width:100px">Remarks</td><td style="width:5px"></td><td style="text-align:left">
+                 <asp:TextBox ID="txtRemarks" CssClass="txtarea" runat="server" TextMode="MultiLine" Text="" Width="100%" Height="50px"></asp:TextBox>
+                 </td></tr>
+                </table>
+                 
+                </div>
+                </td></tr>
+                 </table>
+            </div>
+             
+            </td>
+        </tr>
+        <tr><td></td></tr>
+        <tr>
+            
+            <td align="center">
+            <asp:Button CssClass="btn" ID="btnApprove" runat="server" Text="Verify" OnClientClick="return verify();" onclick="btnApprove_Click" />&nbsp;
+        <asp:Button ID="btnBack" CssClass="btn" runat="server" Text="Back" onclick="btnBack_Click" />
+                </td>
+        </tr>
+        </table>
+    </center>
+    </div>
+    <asp:HiddenField ID="hdHod" runat="server" />
+    <asp:HiddenField ID="hdVisitDate" runat="server" />
+    <br />
+    </form>
+</body>
+</html>

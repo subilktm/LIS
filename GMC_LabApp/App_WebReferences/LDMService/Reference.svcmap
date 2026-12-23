@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="46679a4e-eee1-42b3-b6a1-d2305c8d9021" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://172.23.6.61/ThumbayLabs/LDMService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="LDMService1.disco" MetadataType="Disco" ID="1410a4d9-182f-4738-9ca9-13265b2c84f3" SourceId="1" SourceUrl="http://172.23.6.61/thumbaylabs/LDMService.svc?disco" />
+    <MetadataFile FileName="LDMService1.wsdl" MetadataType="Wsdl" ID="d4332cf2-0923-4515-82c0-c76ae417630b" SourceId="1" SourceUrl="http://172.23.6.61/thumbaylabs/LDMService.svc?wsdl" />
+    <MetadataFile FileName="LDMService4.xsd" MetadataType="Schema" ID="3812715d-0f5a-4639-b189-f3da99b1c800" SourceId="1" SourceUrl="http://172.23.6.61/thumbaylabs/LDMService.svc?xsd=xsd2" />
+    <MetadataFile FileName="LDMService42.xsd" MetadataType="Schema" ID="a7150d50-05b1-402e-b17d-b6b8107ac695" SourceId="1" SourceUrl="http://172.23.6.61/thumbaylabs/LDMService.svc?xsd=xsd1" />
+    <MetadataFile FileName="LDMService43.xsd" MetadataType="Schema" ID="89d7fbab-771d-4b82-9f3b-337e2dd9a45c" SourceId="1" SourceUrl="http://172.23.6.61/thumbaylabs/LDMService.svc?xsd=xsd0" />
+    <MetadataFile FileName="LDMService44.xsd" MetadataType="Schema" ID="0281dbe9-7e35-48ee-960e-6ad7ab2cfae5" SourceId="1" SourceUrl="http://172.23.6.61/thumbaylabs/LDMService.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

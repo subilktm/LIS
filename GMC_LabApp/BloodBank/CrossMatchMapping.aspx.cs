@@ -1,0 +1,114 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using GMCLab_BL;
+using System.Configuration;
+using System.Data;
+public partial class BloodBank_CrossMatchMapping : System.Web.UI.Page
+{
+    Lab_BL objLab = new Lab_BL(ConfigurationManager.ConnectionStrings["ConnString"].ToString());
+    Common_BL objComm = new Common_BL();
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["UserId"] == null)
+        {
+            Response.Redirect("../Login.aspx");
+        }
+        objComm.UserId = Session["UserId"].ToString();
+        objComm.FileName = "BloodBank/CrossMatchMapping.aspx";
+        if (!objComm.CheckUserRights())
+        {
+            Response.Redirect("../Exception.aspx?msgid=2");
+        }
+        if (!IsPostBack)
+        {
+            FillGrid();
+            //FillBGroups();
+        }
+    }
+    private void FillGrid()
+    {
+        DataTable Dt = new DataTable();
+        try
+        {
+            objLab.Location = ConfigurationManager.AppSettings["LabLocation"].ToString();
+            objLab.BBankReqDetailId = 0;
+            Dt = objLab.BBank_GetDetailsForCrossMatchUpdate();
+            gvRequests.DataSource = Dt;
+            gvRequests.DataBind();
+        }
+        catch (System.Exception ex)
+        {
+            gvRequests.DataSource = Dt;
+            gvRequests.DataBind();
+
+        }
+
+    }
+    protected void lnkEdit_Click(object sender, EventArgs e)
+    {
+        DataTable Dt = new DataTable();
+        try
+        {
+            LinkButton btn = (LinkButton)sender;
+            GridViewRow row = (GridViewRow)btn.NamingContainer;
+            Int64 ReqDtlId = Convert.ToInt64(((HiddenField)row.FindControl("HdnReqDtlId")).Value);
+
+            objLab.Location = ConfigurationManager.AppSettings["LabLocation"].ToString();
+            objLab.BBankReqDetailId = ReqDtlId;
+            Dt = objLab.BBank_GetDetailsForCrossMatchUpdate();
+            if (Dt != null && Dt.Rows.Count > 0)
+            {
+                LblIpNo.Text = Dt.Rows[0]["InpatientId"].ToString();
+                LblHospNo.Text = Dt.Rows[0]["HospNo"].ToString();
+                LblSrvc.Text = Dt.Rows[0]["servicename"].ToString();
+                LblQty.Text = Dt.Rows[0]["Qty"].ToString();
+                LblReqOn.Text = Dt.Rows[0]["RequiredOn"].ToString();
+                LblComponent.Text = Dt.Rows[0]["ComponentType"].ToString();
+                LblRType.Text = Dt.Rows[0]["ReqType"].ToString();
+                LblPName.Text = Dt.Rows[0]["PName"].ToString();
+                HdnReqDtlId.Value = Dt.Rows[0]["ReqDtlId"].ToString();
+                LblBGroup.Text = Dt.Rows[0]["BGroup"].ToString();
+                LblPVRId.Text = Dt.Rows[0]["PvrId"].ToString();
+                LblInvno.Text = Dt.Rows[0]["InvNo"].ToString();
+                Page.ClientScript.RegisterStartupScript(this.GetType(), "alert", "ShowDiv();", true);
+            }
+        }
+        catch (System.Exception ex)
+        {
+            lblMessage.Text = ex.Message.ToString();
+        }
+
+
+    }
+    protected void btnUpdate_Click(object sender, EventArgs e)
+    {
+        Int64 retval = 0;
+        try
+        {
+           objLab.Location = ConfigurationManager.AppSettings["LabLocation"].ToString();
+           objLab.BBankReqDetailId = Convert.ToInt64(HdnReqDtlId.Value);
+           objLab.IsCrossMatchReq = Convert.ToInt16(ChkCrossmatch.SelectedValue);
+           objLab.Remarks = TxtCrossMatchRemarks.Text.Trim();
+           objLab.UserId = Session["UserId"].ToString();
+           retval = objLab.BBank_UpdateCrossmatchStatus();
+           if (retval > 0)
+           {
+               lblMessage.Text = "Crossmatch Status updated ";
+               FillGrid();
+           }
+           else
+           {
+               lblMessage.Text = "Error while updating Crossmatch Status";
+           }
+        }
+        catch (System.Exception ex)
+        {
+            lblMessage.Text = ex.Message.ToString();
+        }
+        
+    }
+}

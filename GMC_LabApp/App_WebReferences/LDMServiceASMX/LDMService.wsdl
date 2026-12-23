@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="SaveLabServiceToLDM">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lDMData" type="tns:LDMData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LDMData">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ORA_LDM_REQUESTID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_PATIENT_NO" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="P_PATIENT_FILE_NO" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="P_VISIT_NO" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_FIRST_NAME" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_MIDDLE_NAME" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_LAST_NAME" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="P_DATE_OF_BIRTH" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="P_GENDER" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="P_REQUEST_DATE" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="P_LOCATION_ID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_REF_DOCTOR" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_TEL_NO" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="P_URGENT" type="s:short" />
+          <s:element minOccurs="1" maxOccurs="1" name="P_DEAL_TYPE" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="P_PRICE_LIST" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_INSURANCE_CARD_NO" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="P_INSURANCE_CARD_EXPIRY_DATE" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_CLAIM_NO" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_TRFNO" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_COMMENTS" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_HASANAID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_PIDNO" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_EMAILID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_EMIRATESID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_DOCTMOBILENO" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_NATIONALITYCODE" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="P_PASSPORTNO" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="dtOracleLDM">
+            <s:complexType>
+              <s:sequence>
+                <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveLabServiceToLDMResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveLabServiceToLDMResult" type="tns:LabResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LabResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ErrorStatus" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorRemarks" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="dtResponse">
+            <s:complexType>
+              <s:sequence>
+                <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+          <s:element minOccurs="1" maxOccurs="1" name="retval" type="s:long" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveLabServiceToThumbayLabs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lDMData" type="tns:LDMData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveLabServiceToThumbayLabsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveLabServiceToThumbayLabsResult" type="tns:LabResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SaveLabServiceToLDMSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveLabServiceToLDM" />
+  </wsdl:message>
+  <wsdl:message name="SaveLabServiceToLDMSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveLabServiceToLDMResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveLabServiceToThumbayLabsSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveLabServiceToThumbayLabs" />
+  </wsdl:message>
+  <wsdl:message name="SaveLabServiceToThumbayLabsSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveLabServiceToThumbayLabsResponse" />
+  </wsdl:message>
+  <wsdl:portType name="LDMServiceSoap">
+    <wsdl:operation name="SaveLabServiceToLDM">
+      <wsdl:input message="tns:SaveLabServiceToLDMSoapIn" />
+      <wsdl:output message="tns:SaveLabServiceToLDMSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveLabServiceToThumbayLabs">
+      <wsdl:input message="tns:SaveLabServiceToThumbayLabsSoapIn" />
+      <wsdl:output message="tns:SaveLabServiceToThumbayLabsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="LDMServiceSoap" type="tns:LDMServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SaveLabServiceToLDM">
+      <soap:operation soapAction="http://tempuri.org/SaveLabServiceToLDM" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveLabServiceToThumbayLabs">
+      <soap:operation soapAction="http://tempuri.org/SaveLabServiceToThumbayLabs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="LDMServiceSoap12" type="tns:LDMServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SaveLabServiceToLDM">
+      <soap12:operation soapAction="http://tempuri.org/SaveLabServiceToLDM" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveLabServiceToThumbayLabs">
+      <soap12:operation soapAction="http://tempuri.org/SaveLabServiceToThumbayLabs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="LDMService">
+    <wsdl:port name="LDMServiceSoap" binding="tns:LDMServiceSoap">
+      <soap:address location="http://172.23.6.61/thumbaylabs/LDMService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="LDMServiceSoap12" binding="tns:LDMServiceSoap12">
+      <soap12:address location="http://172.23.6.61/thumbaylabs/LDMService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

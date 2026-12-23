@@ -1,0 +1,430 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data;
+using System.Configuration;
+using System.Text;
+using GMCLab_BL;
+
+public partial class Transactions_NonDescriptiveResult : System.Web.UI.Page
+{
+    Lab_BL objLab = new Lab_BL();
+    Lab_BL objLDM = new Lab_BL(ConfigurationManager.ConnectionStrings["ConnstringLab"].ToString());
+    Common_BL objComm = new Common_BL();
+    private int SubDeptId;
+    private short IsHod;
+    private long VisitID;
+    private short PType;
+    private string Location;
+    private int ServiceId;
+    private long RequestId;
+    private long PvrId;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        SubDeptId = Convert.ToInt32(Request["subid"]);
+        IsHod = Convert.ToInt16(Request["hod"]);
+        VisitID = Convert.ToInt64(Request["Vid"]);
+        PType = Convert.ToInt16(Request["PType"]);
+        Location = ConfigurationManager.AppSettings["LabLocation"].ToString();
+        ServiceId = Convert.ToInt32(Request["SId"]);
+        RequestId = Convert.ToInt64(Request["RId"]);
+        PvrId = Convert.ToInt64(Request["pvrid"]);
+        if (Session["UserId"] == null)
+        {
+            ClientScript.RegisterStartupScript(this.GetType(), "close", "<script>window.close();</script>");
+        }
+        objComm.UserId = Session["UserId"].ToString();
+        hdHod.Value = IsHod.ToString();
+        if (IsHod.ToString() == "0")
+        {
+            objComm.FileName = "Transactions/VerifyTest.aspx";
+            lblHeader.Text = "LABORATORY TEST RESULT VERIFICATION";
+            btnApprove.Text = "Verify";
+        }
+        else
+        {
+            objComm.FileName = "Transactions/EditTest.aspx";
+            lblHeader.Text = "LABORATORY TEST RESULT EDIT";
+            btnApprove.Text = "Update";
+        }
+        if (!objComm.CheckUserRights())
+        {
+            Response.Redirect("../Exception.aspx?msgid=2");
+        }
+        if (!IsPostBack)
+        {
+            fillDetails();
+        }
+    }
+
+    private void fillDetails()
+    {
+        objLab.Location = Location;
+        objLab.VisitId = VisitID;
+        objLab.PatientType = PType;
+        objLab.PvrId = PvrId;
+        objLab.IsNoDescriptive = true;
+        if (PType == 1)
+        {
+            lblVisitDateHeader.Text = "Admission Date";
+            lblVisitNoHeader.Text = "Inpatient No";
+        }
+        else if (PType == 2)
+        {
+            lblVisitDateHeader.Text = "Visit Date";
+            lblVisitNoHeader.Text = "Visit No";
+        }
+        else
+        {
+            lblVisitDateHeader.Text = "Visit Date";
+            lblVisitNoHeader.Text = "Direct Reg No";
+        }
+        objLab.PatientType = PType;
+        objLab.ServiceId = ServiceId;
+        objLab.RequestId = RequestId;
+        //objLDM.RequestId = RequestId;
+        //objLDM.ServiceId = ServiceId;
+        objLab.CategoryId = 0;
+
+        DataRow drPatient = objLab.LN_PatientDetails();
+        lblpname.Text = drPatient["PatientName"].ToString();
+        lbldoctor.Text = drPatient["Doctor"].ToString();
+        lblvisitdate.Text = string.Format("{0:dd-MM-yyyy}", Convert.ToDateTime(drPatient["VisitDate"]));
+        lblvisitid.Text = drPatient["VisitNo"].ToString();
+        lblcompany.Text = drPatient["Company"].ToString();
+        lblHospitalNo.Text = drPatient["PatientNo"].ToString();
+        lblRequestNo.Text = RequestId.ToString();
+        DateTime dtDob;
+        double dAgeDays = 0;
+        double dAge = 0;
+        if (drPatient["DOB"].ToString() != "")
+        {
+            dtDob = Convert.ToDateTime(drPatient["DOB"]);
+            dAgeDays = DateTime.Now.Subtract(dtDob).TotalDays;
+            dAge = dAgeDays / 365;
+            if (dAge < 1)
+                objLab.Age = 0;
+            else
+                objLab.Age = Convert.ToInt32(dAge);
+        }
+        else
+        {
+            objLab.Age = 0;
+        }
+
+        if (drPatient["Gender"].ToString() == "MALE")
+        {
+            objLab.Gender = 0;
+        }
+        else
+        {
+            objLab.Gender = 1;
+        }
+
+        string DeviceName = "";
+        DataRow drBarcodSamp = objLDM.LDM_GetResultDetails();
+        if (drBarcodSamp != null)
+        {
+            lblSampleId.Text = drBarcodSamp["Barcode"].ToString();
+            DeviceName = drBarcodSamp["DeviceName"].ToString();
+        }
+        if (lblSampleId.Text == "")
+            lblMessage.Text = "No Machine result is available in the System";
+        switch (DeviceName)
+        {
+            case "Cobas 6000":
+                objLab.MachineId = 1;
+                break;
+            case "Johnson and Johnson vitrous":
+                objLab.MachineId = 2;
+                break;
+            default:
+                objLab.MachineId = 0;
+                break;
+        }
+        objLab.Flag = 1;
+        DataSet dsResult = objLab.LN_GetNonDescriptive();
+
+        DataTable dtCategory = dsResult.Tables[0];
+        rptNonDescriptive.DataSource = dtCategory;
+        rptNonDescriptive.DataBind();
+
+        DataTable dtParams = dsResult.Tables[1];
+
+        DataTable dtResult= null;
+        objLDM.IsNoDescriptive = true;
+        if (IsHod == 0)
+            dtResult = objLDM.LDM_GetLabTestResult();
+        else
+            dtResult = objLab.LN_GetVerifiedLabResult();
+
+        DataRow[] drs = null;
+        foreach (DataRow dr in dtParams.Rows)
+        {
+            if (dtResult.Rows.Count > 0)
+            {
+                drs = dtResult.Select("TestCode=" + dr["desc_id"].ToString());
+                if (drs.Length > 0)
+                {
+                    try
+                    {
+                        dr["result"] = Math.Round(Convert.ToDecimal( drs[0]["Result"]),2);
+                    }
+                    catch
+                    {
+                        dr["result"] = drs[0]["Result"].ToString();
+                    }
+                }
+            }
+            
+            dr["device"] = DeviceName;
+            if (dr["cvalue"].ToString() != "")
+            {
+                dr["range"] = dr["cvalue"].ToString();
+            }
+            else
+            {
+                if (objLab.Gender == 0)
+                {
+                    if (dr["mvalue"].ToString() != "")
+                    {
+                        dr["range"] = dr["mvalue"].ToString();
+                    }
+                }
+                else
+                {
+                    if (dr["fvalue"].ToString() != "")
+                    {
+                        dr["range"] = dr["fvalue"].ToString();
+                    }
+                }
+            }
+        }
+        DataRow[] drsParams;
+        DataTable dtTempParam = dtParams.Clone();
+        foreach (RepeaterItem rpt in rptNonDescriptive.Items)
+        {
+            if (rpt.ItemType == ListItemType.Item || rpt.ItemType == ListItemType.AlternatingItem)
+            {
+                
+                drsParams = dtParams.Select("category_id=" + ((HiddenField)rpt.FindControl("hdCategoryId")).Value);
+                dtTempParam.Rows.Clear();
+                foreach (DataRow drParam in drsParams)
+                {
+                    DataRow drTemp = dtTempParam.NewRow();
+                    drTemp.ItemArray = drParam.ItemArray;
+                    dtTempParam.Rows.Add(drTemp);
+                }
+                Repeater rptInner = (Repeater)rpt.FindControl("rptInner");
+                rptInner.DataSource = dtTempParam;
+                rptInner.DataBind();
+                foreach (RepeaterItem item in rptInner.Items)
+                {
+                    if (item.ItemType == ListItemType.Item || item.ItemType == ListItemType.AlternatingItem)
+                    {
+                        if (IsHod == 0)
+                        {
+                            if (((TextBox)item.FindControl("txtObservedVal")).Text != "")
+                            {
+                                if (ServiceId != 1276)
+                                {
+                                    ((TextBox)item.FindControl("txtObservedVal")).Enabled = false;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        objLab.SubDeptId = SubDeptId;
+        objLab.IsNoDescriptive = true;
+        DataTable dtRemarks = objLab.LN_LabResultRemarkGet();
+        txtRemarks.Text = "";
+        foreach (DataRow dr in dtRemarks.Rows)
+        {
+            txtRemarks.Text += dr["remark"].ToString() + "\n";
+        }
+    }
+
+    private void TechnicianVerification()
+    {
+        bool IsSaved = true;
+        btnApprove.Enabled = false;
+        objLab.Location = Location;
+        objLDM.RequestId = RequestId;
+        objLDM.ServiceId = ServiceId;
+        objLab.RequestId = RequestId;
+        objLab.ServiceId = ServiceId;
+        objLab.PatientType = PType;
+        objLab.UserId = Session["UserId"].ToString();
+        objLab.Remark = objLab.Remark = txtRemarks.Text == "" ? "-" : txtRemarks.Text;
+        objLab.IsNoDescriptive = true;
+        //GET RESULTS FROM LIS.LDM_Results 
+
+        DataTable dtResult = objLDM.LDM_GetAllResult();
+        if (dtResult.Rows.Count == 0)
+            objLab.HasMachineValues = false;
+        else
+            objLab.HasMachineValues = true;
+        objLab.ConnectionString = ConfigurationManager.ConnectionStrings["ConnString"].ToString();
+        objLab.BeginTransaction();
+        objLDM.ConnectionString = ConfigurationManager.ConnectionStrings["ConnstringLab"].ToString();
+        objLDM.BeginTransaction();
+        try
+        {
+            //SET IsReceived=1 IN LIS.LDM_Results & IsReceived=1 IN LN_RequestsServices
+            if (objLab.HasMachineValues)
+            {
+                if (!objLDM.LDM_ResultReceived())
+                    IsSaved = false;
+            }
+            if (IsSaved)
+            {
+
+                foreach (RepeaterItem item in rptNonDescriptive.Items)
+                {
+                    Repeater rptInner = (Repeater)item.FindControl("rptInner");
+                    foreach (RepeaterItem innerItem in rptInner.Items)
+                    {
+                        objLab.TestCode = ((HiddenField)innerItem.FindControl("hdDescId")).Value;
+                        objLab.Result = ((TextBox)innerItem.FindControl("txtObservedVal")).Text;
+                        objLab.Range = ((Label)innerItem.FindControl("lblRange")).Text;
+                        objLab.Unit = ((Label)innerItem.FindControl("lblUnit")).Text;
+                        //INSERT RESULTS INTO in_nondescriptive_testresult,lab_nondescriptive_testresult,local_nondescriptive_testresult
+                        if (!objLab.LN_LabResultSave())
+                        {
+                            IsSaved = false;
+                            break;
+                        }
+                    }
+                }
+                if (IsSaved)
+                {
+                    objLab.IsNoDescriptive = true;
+                    //INSERT RAMARKS INTO in_direct_remarks,lab_direct_remarks,local_direct_remarks
+                    //INSERT REMARKS INTO in_test_remarks,lab_test_remarks,local_remarks
+                    if (!objLab.LN_LabRemarkSave())
+                    {
+                        IsSaved = false;
+                    }
+                }
+                if (IsSaved)
+                {
+                    objLab.Flag = 1;
+                    objLab.UserId = Session["UserId"].ToString();
+                    //SET IsReceived=1 IN LN_Requests,LN_RequestsServices,in_services_approved,lab_services_approved,local_approved
+                    objLab.LN_LabResultFlagChange();
+                }
+
+            }
+        }
+        catch
+        {
+            IsSaved = false;
+        }
+        if (IsSaved)
+        {
+            if (objLab.Transaction != null)
+            {
+                objLab.EndTransaction();
+            }
+            if (objLDM.Transaction != null)
+            {
+                objLDM.EndTransaction();
+            }
+            
+            Response.Redirect("VerifyTestServices.aspx?PType=" + PType.ToString() + "&Vid=" + VisitID.ToString() + "&RId=" + RequestId.ToString() + "&success=1");
+        }
+        else
+        {
+            if (objLab.Transaction != null)
+            {
+                objLab.RollbackTransaction();
+            }
+            if (objLDM.Transaction != null)
+            {
+                objLDM.RollbackTransaction();
+            }
+            btnApprove.Enabled = true;
+            lblMessage.Text = "Error occured while doing transaction..";
+        }
+    }
+    private void HODVerification()
+    {
+        objLab.Location = Location;
+        objLab.RequestId = RequestId; ;
+        objLab.ServiceId = ServiceId;
+        objLab.PatientType = PType;
+        objLab.UserId = Session["UserId"].ToString();
+        objLab.IsNoDescriptive = true;
+        objLab.Remark = txtRemarks.Text;
+        bool IsSaved = true;
+        try
+        {
+            foreach (RepeaterItem item in rptNonDescriptive.Items)
+            {
+                Repeater rptInner = (Repeater)item.FindControl("rptInner");
+                foreach (RepeaterItem innerItem in rptInner.Items)
+                {
+                    objLab.TestCode = ((HiddenField)innerItem.FindControl("hdDescId")).Value;
+                    objLab.Result = ((TextBox)innerItem.FindControl("txtObservedVal")).Text;
+                    if (objLab.LN_LabResultUpdate())
+                    {
+                        continue;
+                    }
+                    else
+                    {
+                        IsSaved = false;
+                        break;
+                    }
+                }
+            }
+            if (IsSaved)
+            {
+                objLab.IsNoDescriptive = true;
+                if (objLab.Remark != "")
+                {
+                    if (!objLab.LN_LabRemarkSave())
+                    {
+                        IsSaved = false;
+                    }
+                }
+            }
+            if (IsSaved)
+            {
+                objLab.Flag = 1;
+                objLab.UserId = Session["UserId"].ToString();
+                if (!objLab.LN_LabResultFlagChange())
+                    IsSaved = false;
+            }
+        }
+        catch
+        {
+            IsSaved = false;
+        }
+        if (IsSaved)
+            lblMessage.Text = "Lab Result Updated Successfully..";
+        else
+            lblMessage.Text = "Error occured while updating lab result..";
+    }
+  
+    
+
+    protected void btnApprove_Click(object sender, EventArgs e)
+    {
+        if (IsHod == 0)
+            TechnicianVerification();
+        else
+            HODVerification();
+    }
+
+    protected void btnBack_Click(object sender, EventArgs e)
+    {
+        if (IsHod == 0)
+            Response.Redirect("VerifyTestServices.aspx?PType=" + PType.ToString() + "&Vid=" + VisitID.ToString() + "&RId=" + RequestId.ToString());
+        else
+            Response.Redirect("EditTestServices.aspx?PType=" + PType.ToString() + "&Vid=" + VisitID.ToString() + "&RId=" + RequestId.ToString());
+    }
+}

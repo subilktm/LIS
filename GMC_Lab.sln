@@ -1,0 +1,63 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32002.261
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "GMC_LabApp", "GMC_LabApp\", "{C9610805-5272-403C-8D88-CC6E882708D8}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		ProjectReferences = "{1082F44A-4C79-4B47-BE53-F146E6BFFB8C}|GMCLab_BL.dll;{6B3C213A-2609-4E80-901A-C0F85F874EBD}|GMCLab_DL.dll;"
+		Debug.AspNetCompiler.VirtualPath = "/GMC_LabApp"
+		Debug.AspNetCompiler.PhysicalPath = "GMC_LabApp\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\GMC_LabApp\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/GMC_LabApp"
+		Release.AspNetCompiler.PhysicalPath = "GMC_LabApp\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\GMC_LabApp\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "58791"
+		SlnRelativePath = "GMC_LabApp\"
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GMCLab_BL", "BL_GMC_Lab\GMCLab_BL\GMCLab_BL.csproj", "{1082F44A-4C79-4B47-BE53-F146E6BFFB8C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GMCLab_DL", "DL_GMC_Lab\GMCLab_DL\GMCLab_DL.csproj", "{6B3C213A-2609-4E80-901A-C0F85F874EBD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{77D7B32F-2C39-49EE-B217-6B370F0FFFF3}"
+	ProjectSection(SolutionItems) = preProject
+		.nuget\packages.config = .nuget\packages.config
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C9610805-5272-403C-8D88-CC6E882708D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9610805-5272-403C-8D88-CC6E882708D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C9610805-5272-403C-8D88-CC6E882708D8}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9610805-5272-403C-8D88-CC6E882708D8}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{1082F44A-4C79-4B47-BE53-F146E6BFFB8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1082F44A-4C79-4B47-BE53-F146E6BFFB8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1082F44A-4C79-4B47-BE53-F146E6BFFB8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1082F44A-4C79-4B47-BE53-F146E6BFFB8C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B3C213A-2609-4E80-901A-C0F85F874EBD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B3C213A-2609-4E80-901A-C0F85F874EBD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B3C213A-2609-4E80-901A-C0F85F874EBD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B3C213A-2609-4E80-901A-C0F85F874EBD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		VisualSVNWorkingCopyRoot = .
+		SolutionGuid = {36B5E543-6DA0-4F23-9C22-B8EE003D15A7}
+	EndGlobalSection
+EndGlobal

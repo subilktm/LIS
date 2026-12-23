@@ -1,0 +1,194 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Thumbay Lab</title>
+    <link href="Scripts/notiJ.css" rel="stylesheet" type="text/css" />
+    <link href="Style/jquery.growl.css" rel="stylesheet" type="text/css" />
+    <meta http-equiv="X-UA-Compatible" content="IE=9; IE=8; IE=7" />
+    <link href="Style/MyStyle.css" type="text/css" rel="Stylesheet" />
+    <link href="style/style.css" rel="stylesheet" type="text/css" />
+    <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon" />
+    <!--[if IE]>
+<style>
+    .for-ie { 
+         border:1px solid black;
+    }
+</style>
+<![endif]-->    
+
+
+    <style type="text/css">
+        
+    </style>
+    <asp:ContentPlaceHolder ID="Head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+   <script type='text/javascript' src="<%= ResolveUrl("~") %>Scripts/jquery-1.11.1.min.js"></script>
+    <script type='text/javascript' src="<%= ResolveUrl("~") %>Scripts/jquery.growlLink.js"></script>
+    <script type="text/javascript">
+
+        function NewShowMessage() {
+
+            $.growl.notice({ message: "Ins Approved Services : " + $("[id$='hdnApprovedcount']").val(), title: "Approved Services " + (new Date()).toLocaleTimeString(), ReportUrl: $("[id$='hdnAppPath']").val() + "Transactions/Sample_Processing.aspx" });
+
+            $.growl.notice({ message: "Approval Pending Services : " + $("[id$='hdnRejectedcount']").val(), title: "Pending Services  " + (new Date()).toLocaleTimeString(), ReportUrl: $("[id$='hdnAppPath']").val() + "Transactions/InsuranceRejectedServices.aspx" });
+           
+
+
+
+        }
+
+
+        function ShowMessage() {
+
+
+
+            $.ajax({
+                url: 'Index.aspx/GetApprovalCount',
+                data: {},
+                type: 'POST',
+                timeout: 60000,
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    var jsdata = JSON.parse(data.d);
+                    $.each(jsdata, function (key, value) {
+                        if (value.CancelCount > 0) {
+                            $.growl.notice({ message: value.CancelCount + " : Pending Cancel Request ", title: "Cancel Request " + (new Date()).toLocaleTimeString() });
+                        }
+                        if (value.IntimateCount > 0) {
+                            $.growl.error({ message: value.IntimateCount + " : Pending Intimate Count", title: "Intimate List " + (new Date()).toLocaleTimeString() });
+                        }
+                    });
+                },
+                error: function (req, status, err) {
+                    $.ajax({
+                        url: '../Index.aspx/GetApprovalCount',
+                        data: {},
+                        type: 'POST',
+                        timeout: 60000,
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            var jsdata = JSON.parse(data.d);
+                            $.each(jsdata, function (key, value) {
+                                if (value.CancelCount > 0) 
+                                
+                                {
+                                    $.growl.notice({ message: value.CancelCount + " : Pending Cancel Request", title: "Cancel Request " + (new Date()).toLocaleTimeString() });
+                                }
+                               if (value.IntimateCount > 0) 
+                                
+                                {
+                                    $.growl.error({ message: value.IntimateCount + " : Pending Intimate Count", title: "Intimate List " + (new Date()).toLocaleTimeString() });
+                                }
+                            });
+                            //                         if (parseInt(data.d) > 0) {
+                            //                             var msg = data.d + ' pending records to cancel';
+                            //                             $.notij(msg, { 'type': 'info' });
+                            //                             $.growl.notice({ message: "List is Outdated", title: "Approval List " + (new Date()).toLocaleTimeString() });
+                            //                             $.growl.error({ message: "List is Outdated", title: "Approval List " + (new Date()).toLocaleTimeString() });
+                            //                         }
+                        },
+                        error: function (req, status, err) {
+                            alert(err);
+                        }
+
+                    });
+                }
+
+            });
+
+        }
+    </script>
+     <script type="text/javascript" language="JavaScript">
+         function preventBack() {
+             window.history.forward();
+         }
+         setTimeout("preventBack()", 0);
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            setInterval(function () {
+                $("[id$='divToBlink']").toggleClass("alertWarn");
+                $("[id$='divToBlink1']").toggleClass("alertWarn");
+            }, 1000);
+            setInterval(function () {
+                $("[id$='prem_hint']").removeClass("alertDiv");
+                $("[id$='prem_hint']").toggleClass("alertWarn");
+            }, 1000);
+        });
+    </script>
+    <form id="form1" runat="server">
+    <div class="header">
+        <%--<div class="notification">
+            <div id="divToBlink" runat="server" class="alertDiv" style="overflow: auto">
+                <asp:LinkButton runat="server" ID="lnkbtnCount" Text="" Width="200px" Font-Bold="True"
+                    Font-Underline="False" ForeColor="White" OnClick="lnkbtnCount_Click" Font-Size="12px"></asp:LinkButton>
+            </div>
+            <br />
+            <div id="divToBlink1" runat="server" class="alertDiv" style="overflow: auto">
+                <asp:LinkButton runat="server" ID="lnkbtnPendingApprCount" Text="" Width="200px"
+                    Font-Bold="True" Font-Underline="False" ForeColor="White" OnClick="lnkbtnPendingApprCount_Click"
+                    Font-Size="12px"></asp:LinkButton>
+            </div>
+        </div>--%>
+        <asp:HiddenField ID="hdnApprovedcount" runat="server"  Value="0" />
+         <asp:HiddenField ID="hdnRejectedcount" runat="server"  Value="0" />
+          <asp:HiddenField ID="hdnAppPath" runat="server"  Value="" />
+        <a href="http://www.thumbaylabs.com/" target="_blank">
+            <img src="<%= Page.ResolveClientUrl("~/images/gmc_logo.png")%>" alt="Thumbay Lab"
+                class="gmc_logo" /></a>
+        <div class="gmc_lab">
+        </div>
+        <font class="welcome">Welcome : <span style="color: #6ac4c3; font-weight: bold">
+            <asp:Label ID="lblWelcome" runat="server" Text=""></asp:Label></span></font>
+        <a href="http://www.thumbay.com/" target="_blank">
+            <img src="<%= Page.ResolveClientUrl("~/images/thumbay_logo.png")%>" alt="Thumbay"
+                class="thumbay_logo" /></a>
+    </div>
+    <div class="logout">
+        <asp:LinkButton ID="lnkLogout" runat="server" CssClass="logout" OnClick="lnkLogout_Click"><img src="<%= Page.ResolveClientUrl("~/images/logout.png")%>" alt="" /></asp:LinkButton></div>
+    <div class="l_menu">
+    </div>
+    <div class="c_menu">
+        <asp:Menu ID="menu" DataSourceID="xmlDataSource" runat="server" Orientation="Horizontal"
+            StaticEnableDefaultPopOutImage="false" DynamicEnableDefaultPopOutImage="false">
+            <DataBindings>
+                <asp:MenuItemBinding DataMember="MenuItem" NavigateUrlField="NavigateUrl" TextField="Description"
+                    ToolTipField="ToolTip" />
+            </DataBindings>
+        </asp:Menu>
+    </div>
+    <asp:XmlDataSource ID="xmlDataSource" TransformFile="~/Transform.xml" XPath="MenuItems/MenuItem"
+        EnableCaching="false" runat="server" />
+    <div class="r_menu">
+    </div>
+    <div valign="top" style="width: 100%; clear: both; margin-bottom: 30px">
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        </asp:ContentPlaceHolder>
+    </div>
+    <!--footer started-->
+    <div class="footer">
+        <%--<h2>P.O.Box :4184 - Ajman,United Arab Emirates
+Tel: 00971 6 7438333; Fax: 00971 6 7431515 - E-mail:<a  href="mailto:ThumbayHospital@ae.ac">  ThumbayHospital@ae.ac</a></h2>
+        <h3>&copy; All Rights Reserved - Thumbay Lab</h3>--%>
+        <h2>
+            P.O.Box:
+            <asp:Label ID="lblPoBoxNo" runat="server" Text="48450"></asp:Label>,
+            <asp:Label ID="lblBranch" runat="server" Text="Dubai"></asp:Label>, Tel:
+            <asp:Label ID="lblPhoneNo" runat="server" Text="+97146030555"></asp:Label>; Fax:
+            <asp:Label ID="lblFax" runat="server" Text="+971 7464444"></asp:Label>, E-mail:
+            <asp:Label ID="lblEmail" runat="server" Text="gmchrc@gmail.com"></asp:Label>, Website
+            :
+            <asp:Label ID="lblWeb" runat="server" Text="www.thumbayhospital.com"></asp:Label></h2>
+        <h3>
+            &copy; All Rights Reserved - Thumbay Group</h3>
+        <!--footer end-->
+    </div>
+    </form>
+</body>
+</html>

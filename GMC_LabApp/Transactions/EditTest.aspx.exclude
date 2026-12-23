@@ -1,0 +1,152 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="EditTest.aspx.cs" Inherits="Transactions_EditTest" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+<script type="text/javascript" src="../Scripts/Ajax.js"></script>
+
+    <script type="text/javascript">
+        function openwindow(id) {
+            var hdVisitType = document.getElementById(id.replace('lnkView', 'hdVisitType'));
+            var hdVisitId = document.getElementById(id.replace('lnkView', 'hdVisitId'));
+            var hdRequestId = document.getElementById(id.replace('lnkView', 'hdRequestId'));
+            var sub = document.getElementById('<%= ddlSubDepartment.ClientID %>');
+            var width = screen.width - 200;
+            var height = screen.height - 200;
+            window.open('EditTestServices.aspx?PType=' + hdVisitType.value + '&Vid=' + hdVisitId.value + '&RId=' + hdRequestId.value + '&sid=' + sub.value, 'MyHandle', 'left=100,top=100,width=' + width + ',height=' + height + ',scrollbars=1');
+        }
+
+        var parentId;
+        function showServices(xmlhttp, id) {
+            if (xmlhttp) {
+                var obj = null;
+                obj = document.getElementById("dvPopup");
+                obj.innerHTML = "";
+                obj.innerHTML = xmlhttp.responseText;
+                var scrobj = document.getElementById(parentId);
+                var parent = scrobj.offsetParent;
+                var posTop = scrobj.offsetTop + scrobj.offsetHeight;
+                var posLeft = scrobj.offsetLeft - 500;
+                while (parent != null) {
+                    posTop += parent.offsetTop;
+                    posLeft += parent.offsetLeft;
+                    parent = parent.offsetParent;
+                }
+                obj.style.top = posTop + 'px';
+                obj.style.left = posLeft + 'px';
+                obj.style.display = "";
+            }
+            else {
+                parentId = id;
+                var subid = document.getElementById('<%= ddlSubDepartment.ClientID %>');
+                var ptype = document.getElementById('<%= ddlPatientType.ClientID %>');
+                var labid = document.getElementById(id.replace('lnkView', 'hdRequestId'))
+                var d = new Date();
+                var url = "EditTest.aspx?ajaxfn=1&pty=" + ptype.value + "&sub=" + subid.value + "&lid=" + labid.value + "&un=" + d.getMilliseconds();
+                doAjax(url, 'showServices');
+            }
+        }
+        function hidepopup() {
+            var obj = document.getElementById("dvPopup");
+            obj.style.display = 'none';
+        }
+</script>
+
+ <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+<div align="center">
+<table style="width:100%;">
+<tr><td class="heading">LABORATORY TEST RESULT EDIT</td></tr>
+<tr><td align="center">
+<table style="text-align:left"><tr><td><b>Hospital No</b></td>
+<td><b>
+   <asp:UpdatePanel ID="UpdatePanel3" runat="server">
+    <ContentTemplate>
+<asp:Label ID="lblVisitNo" Text="Visit No" runat="server"></asp:Label>
+</ContentTemplate>
+ <Triggers>
+    <asp:AsyncPostBackTrigger ControlID="ddlPatientType" EventName="SelectedIndexChanged" />
+    </Triggers>
+</asp:UpdatePanel>
+</b></td>
+<td><b>Lab Id</b></td>
+<td><b>Barcode</b></td>
+<td><b>
+Approved On
+</b></td>
+<td><b>Department</b></td>
+<td><b>Patient Type</b></td><td></tr>
+<tr><td><asp:TextBox ID="txtHospNo" runat="server" CssClass="txtBox" Width="100px"></asp:TextBox>
+    <cc1:FilteredTextBoxExtender ID="flHospNo" runat="server" FilterType="Numbers" TargetControlID="txtHospNo">
+    </cc1:FilteredTextBoxExtender></td>
+    <td><asp:TextBox ID="txtVisitNo" runat="server" CssClass="txtBox" Width="100px"></asp:TextBox>
+    <cc1:FilteredTextBoxExtender ID="flVisitNo" runat="server" FilterType="Numbers" TargetControlID="txtVisitNo">
+    </cc1:FilteredTextBoxExtender></td>
+   <td>
+   <asp:TextBox ID="txtLabId" runat="server" CssClass="txtBox" Width="100px"></asp:TextBox>
+    <cc1:FilteredTextBoxExtender ID="flLabId" runat="server" FilterType="Numbers" TargetControlID="txtLabId">
+    </cc1:FilteredTextBoxExtender></td>
+   </td>
+   <td><asp:TextBox ID="txtBarcode" runat="server" CssClass="txtBox" Width="100px"></asp:TextBox>
+
+   <cc1:FilteredTextBoxExtender ID="flBarcode" runat="server" FilterType="Numbers" TargetControlID="txtBarcode">
+    </cc1:FilteredTextBoxExtender></td>
+     <td><asp:TextBox ID="txtVisitDt" runat="server" CssClass="txtBox" Width="100px"></asp:TextBox>
+
+   <cc1:CalendarExtender ID="calVisitDt" runat="server" TargetControlID="txtVisitDt" CssClass="MyCalendar" >
+   </cc1:CalendarExtender></td>
+      <td>
+    <asp:DropDownList ID="ddlSubDepartment" runat="server" CssClass="txtBox" onselectedindexchanged="ddlSubDepartment_SelectedIndexChanged" AutoPostBack="true" Width="200px"></asp:DropDownList>
+                    </td>
+   <td> <asp:DropDownList ID="ddlPatientType" 
+            runat="server" CssClass="txtBox" 
+            onselectedindexchanged="ddlPatientType_SelectedIndexChanged" AutoPostBack="true" Width="100px">
+    <asp:ListItem Text="Inpatient" Value="1"></asp:ListItem>
+    <asp:ListItem Text="Outpatient" Value="2" Selected="True"></asp:ListItem>
+     <asp:ListItem Text="Direct Patient" Value="3"></asp:ListItem>
+    </asp:DropDownList></td><td>
+        <asp:Button ID="btnSearch" runat="server" Text="Search" class="btn" 
+                onclick="btnSearch_Click"/></td></tr>
+
+</table>
+</td></tr>
+<tr><td>
+    <asp:Label ID="lblMessage" runat="server" Text="" Visible="false"></asp:Label>
+    </td></tr>
+<tr><td align="center">
+<div style="max-height:500px; overflow:auto">
+    <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+    <ContentTemplate>
+         <asp:GridView ID="gvRequests" runat="server" AutoGenerateColumns="False" 
+            Width="90%" onrowdatabound="gvRequests_RowDataBound" >
+        <Columns>
+            <asp:BoundField DataField="PatientNo" HeaderText="Hospital No" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="75px" />
+            <asp:BoundField DataField="RequestId" HeaderText="Lab Id"  ItemStyle-HorizontalAlign="Left" ItemStyle-Width="75px"/>
+            <asp:BoundField DataField="VisitNo" HeaderText="PVR No"  ItemStyle-HorizontalAlign="Left" ItemStyle-Width="75px"/>
+             <asp:BoundField DataField="RequestDate" HeaderText="Approved On" DataFormatString="{0:dd-MM-yyyy}"  ItemStyle-Width="75px"/>
+            <asp:BoundField DataField="PatientName" HeaderText="Patient Name" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="300px" />
+            <asp:BoundField DataField="PatientType" HeaderText="Patient Type"  ItemStyle-HorizontalAlign="Left" ItemStyle-Width="75px"/>
+            <asp:TemplateField ItemStyle-Width="75px">
+            <ItemTemplate>
+                <asp:LinkButton ID="lnkView" runat="server" onmouseover="showServices(null,this.id);" onmouseout="hidepopup();" OnClientClick="openwindow(this.id);return false;">View</asp:LinkButton>
+                <asp:HiddenField ID="hdVisitType" runat="server" Value='<%# Eval("visittype") %>' />
+                <asp:HiddenField ID="hdVisitId" Value='<%#Eval("VisitNo") %>'  runat="server" />
+                <asp:HiddenField ID="hdRequestId" Value='<%#Eval("RequestId") %>'  runat="server" />
+            </ItemTemplate>
+            </asp:TemplateField>
+        </Columns>
+       </asp:GridView>
+        </ContentTemplate>
+    <Triggers>
+    <asp:AsyncPostBackTrigger ControlID="btnSearch" EventName="Click" />
+    <asp:AsyncPostBackTrigger ControlID="ddlPatientType" EventName="SelectedIndexChanged" />
+     <asp:AsyncPostBackTrigger ControlID="ddlSubDepartment" EventName="SelectedIndexChanged" />
+    </Triggers>
+    </asp:UpdatePanel>
+    </div>
+   
+</td></tr>
+</table>
+</div>
+<div id="dvPopup" style="position:absolute; padding:10px 5px 10px 5px;  left:0; top:0;height:auto;width:500px;z-index:1000; display:none; background-color:#EFF2A4" align="left">
+ </div>
+</asp:Content>
+

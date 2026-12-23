@@ -1,0 +1,130 @@
+﻿
+
+.text {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	color: #000000;
+}
+.txtarea
+{
+	background-color:#F1F5F6;
+}
+.txtBox
+{
+	background-color:#F1F5F6;
+	height: 22px;
+}
+.ddl{width: 181px;
+    border: 1px solid #cccccc;}
+.textbig {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: normal;
+	color: #000000;
+}
+.linkbold {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: Gray;
+}
+.smalltext {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 9px;
+	font-weight: normal;
+	color: #000000;
+}
+.textbold {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #333333;
+}
+.bottomlink {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: normal;
+	color: #999999;
+}
+
+.btn
+{
+	border-style: none;
+    border-color: inherit;
+    border-width: medium;
+    background-color:#293140;
+	color:White;
+	vertical-align:top;
+	height:25px;
+	width:75px;
+}
+.header
+{
+	color:White;
+}
+.msg
+{
+	text-align:center;
+	color:Red;
+	font-weight:bold;
+}
+.MyCalendar .ajax__calendar_container {
+    border:1px solid #646464;
+    background-color: #F1E7E7;
+    color: red;
+}
+.MyCalendar .ajax__calendar_other .ajax__calendar_day,
+.MyCalendar .ajax__calendar_other .ajax__calendar_year {
+    color: black;
+}
+.MyCalendar .ajax__calendar_hover .ajax__calendar_day,
+.MyCalendar .ajax__calendar_hover .ajax__calendar_month,
+.MyCalendar .ajax__calendar_hover .ajax__calendar_year {
+    color: black;
+}
+.MyCalendar .ajax__calendar_active .ajax__calendar_day,
+.MyCalendar .ajax__calendar_active .ajax__calendar_month,
+.MyCalendar .ajax__calendar_active .ajax__calendar_year {
+    color: black;
+    font-weight:bold;
+}
+.tblrpt
+{
+	border:1px solid gray;
+	empty-cells:show;
+	text-align:left;
+}
+
+.tblrpt th
+{
+	background-color:#D3E4E6;
+	text-align:left;
+	height:30px;
+}
+.tblrpt td
+{
+    vertical-align:top;
+    border-bottom:1px solid silver;
+    empty-cells:show;
+    
+}
+.tblrpt .category
+{
+	background-color:#E4E8F5;
+	text-align:left;
+	font-weight:bold;
+}
+.menu{width:100%; margin:0px ; padding:0px 0px 0px 0px; float:left; background:url(../Image/menu_bg.jpg) repeat-x }
+.menu ul {list-style:none;padding:0;margin:0 0 0 0;}
+.menu li{float:left; display:block;	text-align:center;padding: 10px 0 10px 0; margin:0 0 0 0; color:#FFFFFF; text-decoration:none;background:#666699; list-style-image:none; width:150px; border:1px solid white;}
+.menu li a {font:12px "PT Sans", Arial;color: #FFFFFF;display:block;outline:0;text-decoration:none;padding: 0px 8px 0px 8px;width:150px; }
+.menu li:hover { color:#FCFAFA; background:#BCC5E3; width:150px;}
+.menu li ul {list-style:none; margin:0 0 0 0;}
+.menu li ul li {float:left; display:block;	text-align:center;padding:0 0 0 0; color:#FFFFFF; text-decoration:none;background:#666699; width:150px; margin:0 0 0 0;list-style: none; }
+.menu li ul li a {font:12px "PT Sans", Arial;position:relative;padding:8px 0px 8px 0px;margin:0px 0px 0px 0px;float:none;text-align:left;width:150px; list-style-image:none; text-align:center;}
+.menu li ul li:hover {background:#BCC5E3;padding:0px 0px 0px 0px;margin:0px 0px 0px 0px;width:150px;}
+.menu li ul li ul {list-style:none;margin:0 0 0 0;}	
+.menu li ul li ul li {float:left; display:block;text-align:center; padding:0 0 0 0;color:#FFFFFF; text-decoration:none;background:#5C0007; list-style-image:none; width:150px; margin:0 0 0 0;  }
+.menu li ul li ul li a {font:12px "PT Sans", Arial;position:relative;padding:8px 0px 8px 0px;margin:0px 0px 0px 0px;float:none;text-align:left;width:150px; list-style-image:none; text-align:center;}
+.menu li ul li ul li:hover {background:#7A1C23;padding:0px 0px 0px 0px;margin:0px 0px 0px 0px;width:150px;}

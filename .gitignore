@@ -1,0 +1,21 @@
+
+# Temporary files
+*.tmp
+*.cache
+*.log
+*.pdb
+
+# Publish output
+publish/
+
+# Database files
+*.mdf
+*.ldf
+*.bak
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Secrets
+.env

@@ -1,0 +1,118 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="CultureResult.aspx.cs" Inherits="Transactions_CultureResult" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+<title>GMC LABORATORY</title>
+    <link href="../Style/MyStyle.css" rel="stylesheet" type="text/css" />
+   <script type="text/javascript">
+       function verify() {
+           var hod = document.getElementById('<%= hdHod.ClientID %>');
+           if (hod.value == '0') {
+               return confirm('Do You want to verify this service?');
+           }
+           else {
+               return confirm('Do You want to update this service?');
+           }
+       }
+   </script>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div class="text">
+    <center>
+        <table width="100%">
+        <tr>
+            <td class="heading">
+           <asp:Label ID="lblHeader" runat="server" Text="LABORATORY TEST RESULT VERIFICATION"></asp:Label>
+            </td>
+        </tr>
+        <tr><td class="msg"><asp:Label ID="lblMessage" runat="server"></asp:Label></td></tr>
+        <tr>
+            <td>
+              <table style="text-align:left; width:90%; border:1px solid gray;" >
+            <tr><td style="width:22.5%"><b>Patient Name</b></td><td style="width:22.5%"><b>
+            <asp:Label ID="lblVisitNoHeader" runat="server" Text="Visit No"></asp:Label></b></td><td style="width:22.5%"><b>Doctor</b></td><td style="width:22.5%"><b>
+            <asp:Label ID="lblVisitDateHeader" runat="server" Text="Visit Date"></asp:Label></b></td></tr>
+            <tr><td><asp:Label ID="lblpname" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lblvisitid" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lbldoctor" runat="server"></asp:Label></td>
+            <td> <asp:Label ID="lblvisitdate" runat="server"></asp:Label></td></tr>
+            <tr><td><b>Hospital No</b></td><td><b>Lab Id</b></td><td><b>Company</b></td><td><b>Sample Id</b></td></tr>
+            <tr><td><asp:Label ID="lblHospitalNo" runat="server"></asp:Label></td>
+            <td> <asp:Label ID="lblRequestNo" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lblcompany" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lblSampleId" runat="server"></asp:Label></td></tr>
+            </table>
+            </td>
+        </tr>
+        <hr />
+        <tr><td>
+        
+        </td></tr>
+
+
+            <tr>
+            <td align="center">
+            <table style="width:90%">
+            <tr><td colspan="2"><b>CULTURE AND ANTIBIOTIC SUSCEPTIBITITY TEST</b></td></tr>
+            <tr><td style="width:45%; vertical-align:top">
+            <table style="width:100%">
+            <tr><td style="text-align:right">Specimen</td><td></td><td style="text-align:left"><asp:TextBox ID="txtSpecimen" CssClass="txtBox" runat="server" Width="200px" Text=""></asp:TextBox></td></tr>
+            <tr><td colspan="3" style="text-align:left"><b>Micro Scopic Report</b></td></tr>
+            <tr><td style="text-align:right">White blood cells</td><td></td><td style="text-align:left"><asp:TextBox ID="txtWhiteBloodCells" CssClass="txtBox" Width="200px" runat="server" Text=""></asp:TextBox></td></tr>
+            <tr><td style="text-align:right">Red blood cells</td><td></td><td style="text-align:left"><asp:TextBox ID="txtRedBloodCells" CssClass="txtBox" Width="200px" runat="server" Text=""></asp:TextBox></td></tr>
+            <tr><td style="text-align:right">Epithelial cells</td><td></td><td style="text-align:left"><asp:TextBox ID="txtEpithelialCells" CssClass="txtBox" Width="200px" runat="server" Text=""></asp:TextBox></td></tr>
+            <tr><td colspan="3" style="text-align:left"><b>Gram's staining</b></td></tr>
+            <tr><td style="text-align:right">Organism</td><td></td><td style="text-align:left"><asp:TextBox ID="txtOrganism" CssClass="txtarea" TextMode="MultiLine" runat="server" Width="200px" Text=""></asp:TextBox></td></tr>
+            <tr><td style="text-align:right">Colony count</td><td></td><td style="text-align:left"><asp:TextBox ID="txtColourCount" CssClass="txtarea" TextMode="MultiLine" runat="server" Width="200px" Text=""></asp:TextBox></td></tr>
+            <%--<tr><td style="text-align:right">Old Remarks</td><td></td><td style="text-align:left"><asp:TextBox ID="txtOldRemarks" runat="server" TextMode="MultiLine" CssClass="txtarea" Width="100%" Height="39px"></asp:TextBox></td></tr>--%>
+            <tr><td style="text-align:right">Remarks </td><td></td><td style="text-align:left"><asp:TextBox ID="txtRemarks" runat="server" TextMode="MultiLine" CssClass="txtarea" Width="100%" Height="50px"></asp:TextBox></td></tr>
+            </table>
+            </td>
+            
+            <td style="vertical-align:top; text-align:left">
+            <div style="height:400px; width:100%; overflow:auto; overflow-x:hidden">
+            
+             <asp:Repeater ID="rptAntiBiotics" runat="server">
+             <HeaderTemplate>
+             <table style="width:95%" class='tblrpt' cellspacing="0">
+             <tr><th style="width:30px">SL No</th><th>Antibiotics</th><th width="200px">Sensitive/Resistant</th><th style="width:50px">Strength</th></tr>
+             </HeaderTemplate>
+             <ItemTemplate>
+             <tr><td> <%# Container.ItemIndex + 1 %> </td>
+             <td><%# Eval("antibiotics_name")%></td>
+            <td><asp:TextBox ID="txtResult" runat="server" Text='<%# Eval("result") %>' Width="99%"></asp:TextBox></td>
+             <td>
+             <asp:TextBox ID="txtStrength" runat="server" Text='<%# Eval("strength") %>' Width="50px"></asp:TextBox>
+             <asp:HiddenField ID="hdAntId" Value='<%# Eval("antibiotics_id") %>' runat="server" />
+             <asp:HiddenField ID="hdRecordCount" Value='<%# Eval("Records") %>' runat="server" />
+             </td>
+             </tr>
+             </ItemTemplate>
+             <FooterTemplate>
+             </table>
+             </FooterTemplate>
+             </asp:Repeater>
+             </div>
+            </td></tr>
+            </table>
+            <br />
+           
+            </td>
+        </tr>
+        <tr>
+            
+            <td align="center" colspan="2">
+            <asp:Button CssClass="btn" ID="btnApprove" runat="server" Text="Verify" OnClientClick="return verify();" onclick="btnApprove_Click" />&nbsp;
+        <asp:Button ID="btnBack" CssClass="btn" runat="server" Text="Back" onclick="btnBack_Click" />
+                </td>
+        </tr>
+        </table>
+    </center>
+    </div>
+    <asp:HiddenField ID="hdHod" runat="server" />
+    </form>
+</body>
+</html>

@@ -1,0 +1,141 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data;
+using System.Configuration;
+using GMCLab_BL;
+public partial class Transactions_VerifyTest : System.Web.UI.Page
+{
+    Lab_BL objLab = new Lab_BL();
+    Lab_BL objLDM = new Lab_BL(ConfigurationManager.ConnectionStrings["ConnstringLab"].ToString());
+    Common_BL objComm = new Common_BL();
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Request.QueryString["ajaxfn"] != null)
+        {
+            AjaxServiceDetails();
+        }
+        if (Session["UserId"] == null)
+        {
+            Response.Redirect("../Login.aspx");
+        }
+        objComm.UserId = Session["UserId"].ToString();
+        objComm.FileName = "Transactions/VerifyTest.aspx";
+        if (!objComm.CheckUserRights())
+        {
+            Response.Redirect("../Exception.aspx?msgid=2");
+        }
+        if (!IsPostBack)
+        {
+            txtVisitDt.Text = DateTime.Now.ToShortDateString();
+            BindSubDepartment();
+            fillTestResult();
+            
+        }
+    }
+    private void AjaxServiceDetails()
+    {
+        Response.Clear();
+        objLab.Location = ConfigurationManager.AppSettings["LabLocation"].ToString();
+        objLab.SubDeptId = Convert.ToInt32(Request["sub"]);
+        objLab.RequestId = Convert.ToInt64(Request["lid"]);
+        objLab.PatientType = Convert.ToInt16(Request["pty"]);
+        objLab.Flag = 0;
+        DataTable dt = objLab.LN_GetServices();
+        foreach (DataRow dr in dt.Rows)
+        {
+            Response.Write(dr["servname"].ToString() + "<br>");
+        }
+        Response.End();
+    }
+    private void BindSubDepartment()
+    {
+        ddlSubDepartment.DataSource = objLab.LN_GetSubDepartents();
+        ddlSubDepartment.DataTextField = "subdeptname";
+        ddlSubDepartment.DataValueField = "subdeptid";
+        ddlSubDepartment.DataBind();
+        ddlSubDepartment.Items.Insert(0, new ListItem("--ALL--", "0"));
+    }
+    private void fillTestResult()
+    {
+        objLab.RequestId = 0;
+        objLab.HospitalNo = 0;
+        gvRequests.DataSource = null;
+        gvRequests.DataBind();
+        objLab.Location = ConfigurationManager.AppSettings["LabLocation"].ToString();
+        objLab.HospitalNo = txtHospNo.Text == "" ? 0 : Convert.ToInt64(txtHospNo.Text);
+        objLab.VisitId = txtVisitNo.Text == "" ? 0 : Convert.ToInt64(txtVisitNo.Text);
+        objLab.RequestId = txtLabId.Text == "" ? 0 : Convert.ToInt64(txtLabId.Text);
+        objLab.VisitDate = txtVisitDt.Text;
+        objLab.PatientType = Convert.ToInt16(ddlPatientType.SelectedValue);
+        objLab.IsVerified = 0;
+        objLab.IsPrinted = 0;
+        objLab.Flag = 1;
+        objLab.Barcode = txtBarcode.Text;
+        objLab.SubDeptId = Convert.ToInt32(ddlSubDepartment.SelectedValue);
+        if (txtBarcode.Text != "")
+        {
+            objLDM.Barcode = txtBarcode.Text;
+            objLDM.RequestId = 0;
+            DataTable dtReqDetails = objLDM.LDM_GetRequestDetails();
+            if (dtReqDetails.Rows.Count > 0)
+            {
+                objLab.RequestId = Convert.ToInt64(dtReqDetails.Rows[0]["RequestId"]);
+            }
+        }
+        DataTable dt = objLab.LN_GetLabRequest();
+        gvRequests.DataSource = dt;
+        gvRequests.DataBind();
+        
+    }
+    protected void btnSearch_Click(object sender, EventArgs e)
+    {
+        fillTestResult();
+    }
+
+    protected void ddlPatientType_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (ddlPatientType.SelectedValue == "1")
+        {
+            lblVisitNo.Text = "Inpatient No";
+        }
+        else if (ddlPatientType.SelectedValue == "2")
+        {
+            lblVisitNo.Text = "Visit No";
+        }
+        else
+        {
+            lblVisitNo.Text = "Direct Reg No";
+        }
+        fillTestResult();
+    }
+    protected void ddlLocation_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        fillTestResult();
+    }
+    protected void gvRequests_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        if (e.Row.RowType == DataControlRowType.Header)
+        {
+            if (objLab.PatientType == 1)
+            {
+                e.Row.Cells[2].Text = "Inpatient No";
+            }
+            else if (objLab.PatientType == 2)
+            {
+                e.Row.Cells[2].Text = "Visit No";
+            }
+            else
+            {
+                e.Row.Cells[2].Text = "Direct Reg No";
+            }
+        }
+    }
+    protected void ddlSubDepartment_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        fillTestResult();
+    }
+}

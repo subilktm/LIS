@@ -1,0 +1,298 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using GMCLab_BL;
+using System.Data;
+using System.Configuration;
+public partial class Transactions_CultureResult : System.Web.UI.Page
+{
+    Lab_BL objLab = new Lab_BL();
+    Lab_BL objLDM = new Lab_BL(ConfigurationManager.ConnectionStrings["ConnstringLab"].ToString());
+    Common_BL objComm = new Common_BL();
+    private int SubDeptId;
+    private short IsHod;
+    private long VisitID;
+    private short PType;
+    private string Location;
+    private int ServiceId;
+    private long RequestId;
+    private long PvrId;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        SubDeptId = Convert.ToInt32(Request["subid"]);
+        IsHod = Convert.ToInt16(Request["hod"]);
+        VisitID = Convert.ToInt64(Request["Vid"]);
+        PType = Convert.ToInt16(Request["PType"]);
+        Location = ConfigurationManager.AppSettings["LabLocation"].ToString();
+        ServiceId = Convert.ToInt32(Request["SId"]);
+        RequestId = Convert.ToInt64(Request["RId"]);
+        PvrId = Convert.ToInt64(Request["pvrid"]);
+        if (Session["UserId"] == null)
+        {
+            ClientScript.RegisterStartupScript(this.GetType(), "close", "<script>window.close();</script>");
+        }
+        objComm.UserId = Session["UserId"].ToString();
+        hdHod.Value = Request["hod"].ToString();
+        if (IsHod == 0)
+        {
+            objComm.FileName = "Transactions/VerifyTest.aspx";
+            lblHeader.Text = "LABORATORY TEST RESULT VERIFICATION";
+            btnApprove.Text = "Verify";
+        }
+        else
+        {
+            objComm.FileName = "Transactions/EditTest.aspx";
+            lblHeader.Text = "LABORATORY TEST RESULT EDIT";
+            btnApprove.Text = "Update";
+        }
+
+        if (!objComm.CheckUserRights())
+        {
+            Response.Redirect("../Exception.aspx?msgid=2");
+        }
+        if (!IsPostBack)
+        {
+            fillPatient();
+            fillAntibiotics();
+            fillResult();
+        }
+    }
+    private void fillResult()
+    {
+        objLab.Location = Location;
+        objLab.VisitId = VisitID;
+        objLab.ServiceId = ServiceId;
+        objLab.PatientType = PType;
+        objComm.Location = Location;
+
+        DataTable dtDetails = objLab.LN_GetCultureResult().Tables[0];
+        if (dtDetails.Rows.Count > 0)
+        {
+            DataRow dr = dtDetails.Rows[0];
+            txtSpecimen.Text = dr["specimen"].ToString();
+            txtColourCount.Text = dr["colo"].ToString();
+            txtEpithelialCells.Text = dr["epith"].ToString();
+            txtOrganism.Text = dr["org"].ToString();
+            txtRedBloodCells.Text = dr["rcells"].ToString();
+            txtWhiteBloodCells.Text = dr["wcells"].ToString();
+            txtEpithelialCells.Text = dr["epith"].ToString();
+        }
+        
+    }
+    private void fillPatient()
+    {
+        objLab.Location = Location;
+        objLab.VisitId = VisitID;
+        objLab.PatientType = PType;
+        if (PType == 1)
+        {
+            lblVisitDateHeader.Text = "Admission Date";
+            lblVisitNoHeader.Text = "Inpatient No";
+        }
+        else if (PType == 2)
+        {
+            lblVisitDateHeader.Text = "Visit Date";
+            lblVisitNoHeader.Text = "Visit No";
+        }
+        else
+        {
+            lblVisitDateHeader.Text = "Visit Date";
+            lblVisitNoHeader.Text = "Direct Reg No";
+        }
+        DataRow drPatient = objLab.LN_PatientDetails();
+        lblpname.Text = drPatient["PatientName"].ToString();
+        lbldoctor.Text = drPatient["Doctor"].ToString();
+        lblvisitdate.Text = string.Format("{0:dd-MM-yyyy}", Convert.ToDateTime(drPatient["VisitDate"]));
+        lblvisitid.Text = drPatient["VisitNo"].ToString();
+        lblcompany.Text = drPatient["Company"].ToString();
+        lblHospitalNo.Text = drPatient["PatientNo"].ToString();
+        lblRequestNo.Text = RequestId.ToString();
+
+        objLab.IsNoDescriptive = true;
+        objLab.RequestId = RequestId;
+        objLab.SubDeptId = SubDeptId;
+        objLab.ServiceId = ServiceId;
+        DataTable dtRemarks = objLab.LN_LabResultRemarkGet();
+        txtRemarks.Text = "";
+        foreach (DataRow dr in dtRemarks.Rows)
+        {
+            txtRemarks.Text += dr["remark"].ToString();
+        }
+
+    }
+    private void fillAntibiotics()
+    {
+        objLab.Location = Location;
+        objLab.PvrId = PvrId;
+        objLab.PatientType = PType;
+        rptAntiBiotics.DataSource = objLab.LN_GetAntibioticDetails(); ;
+        rptAntiBiotics.DataBind();
+    }
+
+    protected void btnApprove_Click(object sender, EventArgs e)
+    {
+        if (IsHod == 0)
+        {
+            TechnicianVerification();
+        }
+        else
+        {
+            objLab.Location = Location;
+            objLab.ServiceId = ServiceId;
+            objLab.VisitId = VisitID;
+            objLab.PatientType = PType;
+            objLab.LabId = RequestId;
+            objLab.RequestId = RequestId;
+            objLab.Specimen = txtSpecimen.Text;
+            objLab.WCells = txtWhiteBloodCells.Text;
+            objLab.RCells = txtRedBloodCells.Text;
+            objLab.Epehtelial = txtEpithelialCells.Text;
+            objLab.Organism = txtOrganism.Text;
+            objLab.ColorCount = txtColourCount.Text;
+            objLab.UserId = Session["UserId"].ToString();
+            objLab.Remark = txtRemarks.Text;
+            objLab.PvrId = PvrId;
+            bool IsSaved = true;
+            if (objLab.LN_SaveCultureDetails())
+            {
+                foreach (RepeaterItem item in rptAntiBiotics.Items)
+                {
+                    objLab.AntibioticId = Convert.ToInt32(((HiddenField)item.FindControl("hdAntId")).Value);
+                    objLab.Result = ((TextBox)item.FindControl("txtResult")).Text;
+                    objLab.Strength = ((TextBox)item.FindControl("txtStrength")).Text;
+                    objLab.RecordCount = Convert.ToInt32(((HiddenField)item.FindControl("hdRecordCount")).Value);
+                    if (objLab.RecordCount == 0 && objLab.Result == "")
+                    {
+                        continue;
+                    }
+                    if (objLab.LN_SaveAntibioticDetails())
+                        continue;
+                    else
+                    {
+                        IsSaved = false;
+                        break;
+                    }
+                }
+                if (IsSaved)
+                {
+                    objLab.IsNoDescriptive = true;
+                    objLab.PvrId = PvrId;
+                    if (objLab.Remark != "")
+                    {
+                        if (!objLab.LN_LabRemarkSave())
+                        {
+                            IsSaved = false;
+                        }
+                    }
+                }
+            }
+            if (IsSaved)
+            {
+                objLab.Flag = 1;
+                objLab.UserId = Session["UserId"].ToString();
+                if (!objLab.LN_LabResultFlagChange())
+                    IsSaved = false;
+            }
+            if (IsSaved)
+            {
+                lblMessage.Text = "Culture Result Updated Successfully...";
+            }
+            else
+            {
+                lblMessage.Text = "Error occured while updated data...";
+            }
+        }
+    }
+    private void TechnicianVerification()
+    {
+        btnApprove.Enabled = false;
+        objLab.Location = Location;
+        objLab.ServiceId = ServiceId;
+        objLab.VisitId = VisitID;
+        objLab.PatientType = PType;
+        objLab.LabId = RequestId;
+        objLab.RequestId = RequestId;
+        objLab.Specimen = txtSpecimen.Text;
+        objLab.WCells = txtWhiteBloodCells.Text;
+        objLab.RCells = txtRedBloodCells.Text;
+        objLab.Epehtelial = txtEpithelialCells.Text;
+        objLab.Organism = txtOrganism.Text;
+        objLab.ColorCount = txtColourCount.Text;
+        objLab.UserId = Session["UserId"].ToString();
+        objLab.Remark = txtRemarks.Text == "" ? "-" : txtRemarks.Text;
+        objLab.PvrId = PvrId;
+        bool IsSaved = true;
+        objLab.ConnectionString = ConfigurationManager.ConnectionStrings["ConnString"].ToString();
+        objLab.BeginTransaction();
+        try
+        {
+            objLab.Flag = 1;
+            objLab.UserId = Session["UserId"].ToString();
+            if (objLab.LN_LabResultFlagChange())
+            {
+                objLab.LN_SaveCultureDetails();
+                foreach (RepeaterItem item in rptAntiBiotics.Items)
+                {
+                    objLab.AntibioticId = Convert.ToInt32(((HiddenField)item.FindControl("hdAntId")).Value);
+                    objLab.Result = ((TextBox)item.FindControl("txtResult")).Text;
+                    objLab.Strength = ((TextBox)item.FindControl("txtStrength")).Text;
+                    objLab.RecordCount = Convert.ToInt32(((HiddenField)item.FindControl("hdRecordCount")).Value);
+                    if (objLab.RecordCount == 0 && objLab.Result == "")
+                    {
+                        continue;
+                    }
+                    if (objLab.LN_SaveAntibioticDetails())
+                        continue;
+                    else
+                    {
+                        IsSaved = false;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                IsSaved = false;
+            }
+            if (IsSaved)
+            {
+                objLab.IsNoDescriptive = true;
+                objLab.PvrId = PvrId;
+                if (!objLab.LN_LabRemarkSave())
+                {
+                    IsSaved = false;
+                }
+            }
+        }
+        catch
+        {
+            IsSaved = false;
+        }
+        if (IsSaved)
+        {
+            if (objLab.Transaction != null)
+            {
+                objLab.EndTransaction();
+            }
+            Response.Redirect("VerifyTestServices.aspx?PType=" + PType.ToString() + "&Vid=" + VisitID.ToString() + "&RId=" + RequestId.ToString() + "&success=1");
+        }
+        else
+        {
+            if (objLab.Transaction != null)
+            {
+                objLab.RollbackTransaction();
+            }
+            Response.Redirect("VerifyTestServices.aspx?PType=" + PType.ToString() + "&Vid=" + VisitID.ToString() + "&RId=" + RequestId.ToString()  + "&success=0");
+        }
+    }
+    protected void btnBack_Click(object sender, EventArgs e)
+    {
+        if (Request["hod"].ToString() == "0")
+            Response.Redirect("VerifyTestServices.aspx?PType=" + PType.ToString() + "&Vid=" + VisitID.ToString() + "&RId=" + RequestId.ToString());
+        else
+            Response.Redirect("EditTestServices.aspx?PType=" + PType.ToString() + "&Vid=" + VisitID.ToString() + "&RId=" + RequestId.ToString());
+    }
+}

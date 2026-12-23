@@ -1,0 +1,73 @@
+/*-------------------------------------------------------------/*
+	GMC Diagnostics
+	- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+	Description:	GMC Diagnostics
+	Filename:		Diagnostics.css
+	Author:         Shamnas vs
+    Version:        3
+	Date:			March 5, 2014
+	CSS             level 3
+	
+/*-------------------------------------------------------------*/
+html {height:100%; width:100%;}
+body{margin:0px;padding:0px; background:#e6e6e6 ;}
+
+h1{ font: bold 16px Arial, Helvetica, sans-serif; text-align:center; color:#819de0;  height:31px; padding:10px 0px 5px 10px; margin:0px ; }
+
+
+.outer{width:990px;  margin:0px auto 0px auto; padding:0px; overflow:hidden;}
+
+/*-----------------------Header Section page   start-------------------------*/
+.header{width:990px; margin:2px 0px 0px 0px; padding:0px; float:left; height:100px; background:#fff ; border-bottom:4px solid #cccccc}
+.header .logo{ width:265px; height:80px; margin:15px 0px 0px 10px; padding:0px; float:left; border:none!important }
+.header .top_icon{ width:100px; height:auto; margin:10px 0px 0px 0px; padding:0px ; float:right; font:20px "PT Sans", Arial; color:#bd9952; }
+
+.header .top_icon .thumbay_logo{ width:73px; height:46px; margin:15px 0px 0px 0px; padding:0px; float:left; border:none!important }
+.header .top_icon .thumbay_logo a{border:none!important }
+.header .top_icon .thumbay_logo a:hover{border:none!important }
+
+img{ border:none}
+/*-----------------------Header Section page   end-------------------------*/
+
+
+
+/*-----------------------Main Section page   start-------------------------*/
+
+.main{ width:990px; float:left; margin:0px 0px 13px 0px ; padding:0px; height:auto;background:#cccccc}
+.main .main_section{ width:990px; float:left; margin:0px; padding:0px;}
+.main .main_section .banner{width:643px;float:left;margin:0px ; padding:0px;height:427px;  }
+.main .main_section .diagnostics{width:342px;float:right;margin:0px 0px 0px 0px ;padding:0px;height:151px; background:#e6e6e6; border-bottom:4px solid #cccccc  }
+.main .main_section .diagnostics .heading{width:280px;float:right;margin:2px 20px 3px 20px ; padding:2px 20px 0px 0px;height:15px; font: bold 14px Tahoma, Arial; color:#3a2b79  }
+.main .main_section .diagnostics .contant{width:310px;float:right;margin:3px 0px 10px 20px ; padding:0px 10px 0px 0px;height:auto; font:11px/18px Tahoma, Arial; color:#625944  }
+
+
+
+.main .main_section .form{width:342px;float:right;margin:0px 0px 0px 0px ;padding:0px;height:272px; background:#fff  }
+.main .main_section .form .heading{width:300px;margin:12px 0px 10px 10px ; padding:8px 0px 10px 0px;height:32px; font: bold 16px Arial, Helvetica, sans-serif; color:#620101 ; background:url(../Image/login_bg.jpg) 0px 0px no-repeat; border-bottom:1px solid #bfc3c5 }
+
+.main .main_section .form .name{width:70px;float:left;margin:20px 0px 0px 0px ; padding:5px 0px 0px 20px;height:23px; font:13px Arial, Helvetica, sans-serif; color:#625944 }
+.main .main_section .form .text_area{width:200px;float:left;margin:5px 0px 10px 10px ; padding:2px 0px 2px 5px;height:22px; font:13px Arial, Helvetica, sans-serif; color:#453104; background:#ffffff; border:1px solid #747474}
+.main .main_section .form .btn {height:30px;border-style:none;width:83px;cursor:pointer;margin:0px 40px 0px 0px ; padding:0px 0px 0px 2px; background:url(../images/_btn.png) 0px 0px  no-repeat; float:right; }
+.main .main_section .border{ width:990px; float:left; margin:2px 0px 0px 0px; padding:0px; height:4px; background:#d9d1c0}
+
+
+
+.main .main_section .group_logo{ width:989px; float:left; margin:10px 0px 0px 0px; padding:0px; height:114px;}
+
+
+/*-----------------------Main Section page   end-------------------------*/
+
+
+/*-----------------------Footer Section page   start-------------------------*/
+
+.main .main_section .footer{ width:990px; height:80px; float:left;margin:5px 0px 0px 0px; padding:0px;background:#cccccc ; border-top:4px solid #fff; }
+.main .main_section .footer .copy_right{width:990px;height:45px;font:11px/20px Tahoma, Arial;color:#625944;margin:20px 0px 0px 0px;padding:0px;text-align:center}
+.main .main_section .footer .copy_right a{ font:11px/20px Tahoma, Arial;color:#222222; text-decoration:none}
+.main .main_section .footer .copy_right a:hover{font:11px/20px Tahoma, Arial;color:#00a9a7; text-decoration:none}
+.effect2{position: relative; }
+.effect2:before, .effect2:after{z-index: -1;position: absolute;
+  content: "";bottom: 10px;left: 10px;width: 50%;top: 80%; opacity:.9;max-width:350px;background: #cccccc;  -webkit-box-shadow: 0 15px 10px #cccccc ;  -moz-box-shadow: 0 15px 10px #cccccc;
+  box-shadow: 0 15px 10px #cccccc;  -webkit-transform: rotate(-3deg);  -moz-transform: rotate(-3deg);  -o-transform: rotate(-3deg);  -ms-transform: rotate(-3deg);  transform: rotate(-3deg);}
+.effect2:after{-webkit-transform: rotate(3deg); -moz-transform: rotate(3deg);  -o-transform: rotate(3deg); -ms-transform: rotate(3deg);  transform: rotate(3deg);
+  right: 10px;left: auto;}
+/*-----------------------Footer Section page   End-------------------------*/

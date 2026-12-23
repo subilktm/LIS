@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/GMCCabri_DL" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/GMCCabri_DL" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="LDMData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="P_CLAIM_NO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_COMMENTS" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_DATE_OF_BIRTH" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="P_DEAL_TYPE" type="xs:int" />
+      <xs:element minOccurs="0" name="P_DOCTMOBILENO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_EMAILID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_EMIRATESID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_FIRST_NAME" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_GENDER" type="xs:int" />
+      <xs:element minOccurs="0" name="P_HASANAID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_INSURANCE_CARD_EXPIRY_DATE" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="P_INSURANCE_CARD_NO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_LAST_NAME" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_LOCATION_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="P_MIDDLE_NAME" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_NATIONALITYCODE" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_PASSPORTNO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_PATIENT_FILE_NO" type="xs:long" />
+      <xs:element minOccurs="0" name="P_PATIENT_NO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_PIDNO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_PRICE_LIST" type="xs:int" />
+      <xs:element minOccurs="0" name="P_REF_DOCTOR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_REQUEST_DATE" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="P_TEL_NO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_TRFNO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="P_URGENT" type="xs:short" />
+      <xs:element minOccurs="0" name="P_VISIT_NO" type="xs:long" />
+      <xs:element minOccurs="0" name="dtOracleLDM" nillable="true">
+        <xs:complexType>
+          <xs:annotation>
+            <xs:appinfo>
+              <ActualType Name="DataTable" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+            </xs:appinfo>
+          </xs:annotation>
+          <xs:sequence>
+            <xs:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+            <xs:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LDMData" nillable="true" type="tns:LDMData" />
+  <xs:complexType name="LabResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorRemarks" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorStatus" type="xs:boolean" />
+      <xs:element minOccurs="0" name="dtResponse" nillable="true">
+        <xs:complexType>
+          <xs:annotation>
+            <xs:appinfo>
+              <ActualType Name="DataTable" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+            </xs:appinfo>
+          </xs:annotation>
+          <xs:sequence>
+            <xs:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+            <xs:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" name="retval" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LabResponse" nillable="true" type="tns:LabResponse" />
+</xs:schema>

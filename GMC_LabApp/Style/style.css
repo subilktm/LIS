@@ -1,0 +1,179 @@
+@charset "utf-8";
+/*-------------------------------------------------------------/*
+				GMC Lab
+		- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+		Description:	GMC Lab
+		Filename:		style.css
+		Author:         Shamnas VS 
+		Version:        3
+		Date:			march 3, 2014
+		CSS             level 3
+		
+	/*-------------------------------------------------------------*/
+html, body, img, p, h1, h2, h3, table, label{margin:0px; padding:0px; border:0}
+input{margin:0px; padding:0 5px; border:1px solid #222222; }
+/*---------------Login Page--------------------*/
+body{background:url(../images/bg.png)}
+.mainwrapper {width:100%; height:auto;}
+.header{width:100%; height:120px; float:left; background:#e6e6e6 ; -webkit-box-shadow: -2px 4px 30px 0px rgba(204,204,204,0.75);
+-moz-box-shadow: -2px 4px 30px 0px rgba(204,204,204,0.75);
+box-shadow: -2px 4px 30px 0px rgba(204,204,204,0.75);}
+.gmc_logo{float:left; margin:1% 0 0 4%;  }
+.thumbay_logo{float:right; margin:10px 2% 0 0;}
+
+.notification
+{
+    float:right; 
+    margin:30px 22% 0 0; 
+    font-size:14px; 
+    height:16px; 
+    text-align:center;
+    font-family: Arial; 
+}        
+
+.alertDiv
+{
+    visibility:hidden;
+    position: relative;
+    text-align: center;
+    padding-top: 2px;
+    max-height: 38px;
+}
+        
+.alertWarn
+{
+    visibility:visible;
+    background-color: #C0392B;
+    border-radius: 3px;
+    padding-top: 2px;
+    max-height: 38px;
+}
+
+.gmc_lab{float:left; margin:4% 0 0 21%; background-image:url(../images/gmc_lab.png); width:180px; height:27px;}
+.welcome{font-size:16px; font-family: Arial;  color:#222222; float:left; margin:55px 0 0 11%}
+.content_area, m_content_area{float:left;  width:100%; min-height:510px; background-repeat:repeat-x}
+.l_img{float:left; margin:5% 0 0 6%; position:relative; border:3px solid #e6e6e6 }
+.devider{float:left; position:relative; background:url(../images/devider.png); width:11px; height:600px; margin-left:10%; margin-top:10px}
+.login{float:right; margin:7% 11% 0 0; background-image:url(../images/login.png); width:347px; height:346px;}
+.login h1{font-family:"Myriad Pro"; font-size:24px; color:#515151; font-weight:normal; margin:50px 0 4% 16%; float:left}
+.inpt{margin:7% 0 0 18%; float:left; width:218px; background-color:transparent; padding-left:5px; color:#898a8e}
+.btn{background-image:url(../images/_btn.png); color:#222222; width:83px; height:30px; cursor:pointer; margin-left:5px; background-color:transparent}
+.footer{width:100%; background-color: #e6e6e6; height:25px; float:left; position:fixed; Bottom: 0; border-top:1px solid #cccccc}
+.footer h2{float:left; font-size:11px; color:#9a9898; font-family:"Arial"; font-weight:normal; padding:6px 0 0 10px}
+.footer h2 a{color:#5f5f5f; text-decoration:none}
+.footer h3{float:right; font-size:11px; color:#9a9898; font-family:"Arial"; font-weight:normal; padding:6px 10px 0 0 }
+
+/*---------------Master Page--------------------*/
+.logout{float:right;margin:0 1px 2px 0; cursor:pointer }
+.m_content_area{ width:100%; float:left; background-repeat:repeat-x}
+.shadow{float: left;position:relative; max-width:93%;background-image: url(../images/shadow.png);background-repeat: no-repeat;background-position: 58% bottom;}
+.content{float:left; width:auto; height:auto; padding:2.5em; margin:3% auto 5% auto; background-image:url(../images/content_bg.png); border:5px solid #8bc3d9;-webkit-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), 0 0 60px rgba(0, 0, 0, 0.1) inset;
+-moz-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 0, 0, 0.1) inset; 
+box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 0, 0, 0.1) inset;}
+.content h1{font-family:"Myriad Pro"; font-size:24px; color:#515151; font-weight:normal; margin:0 0 4% auto; float:left; min-width:200px; width:auto; border-bottom:1px solid #8bc3d9; padding-bottom:5px; padding-right:50px; }
+.main_table{width:auto; color:#484949; max-width:87%; position:relative; margin:auto;   }
+.chngpass{float:right; margin:8px 1% 0 0; font-size:15px}
+.chngpass a{color:#6d6f6e;}
+.grid-view{font-size:13px; font-family:Arial; padding:5px}
+/*---------------Menu--------------------*/
+.menu{float:left; clear:both; }
+.l_menu{background-image:url(../images/menu_left.png); width:7px; height:38px; float:left}
+.c_menu{background-image:url(../images/menu_center.png); width:auto; height:38px; float:left; background-color:transparent}
+.r_menu{background-image:url(../images/menu_right.png); width:9px; height:38px; float:left}
+
+#menu {width:auto;height:52px;list-style:none!important;margin:0;padding:0; float:left }
+
+
+
+#menu ul {list-style:none;padding:0;margin:0 0 0 0;}
+#menu li{float:left; display:block;	text-align:center;padding: 10px 0 10px 0; margin:0 0 0 0; color:#FFFFFF; text-decoration:none;background:url(../images/menu_center.png); list-style-image:none; width:150px; border-right:1px solid #cccccc; }
+#menu li a {font:12px "PT Sans", Arial;color: #222222;display:block;outline:0;text-decoration:none;padding: 0px 8px 0px 8px;width:150px; }
+#menu li:hover { color:#fff; background:#e6e6e6; width:150px;border-top:1px solid #cccccc;}
+#menu li ul {list-style:none; margin:0 0 0 0; border-bottom:1px solid #cccccc;}
+#menu li ul li {float:left; display:block;	text-align:center;padding:0 0 0 0; color:#FFFFFF; text-decoration:none;background:url(../images/menu_center.png); width:150px; margin:0 0 0 0;list-style: none; }
+#menu li ul li a {font:12px "PT Sans", Arial;position:relative;padding:8px 0px 8px 0px;margin:0px 0px 0px 0px;float:none;width:150px; list-style-image:none; text-align:center; border-left:1px solid #cccccc;}
+#menu li ul li:hover {background:#e6e6e6;padding:0px 0px 0px 0px;margin:0px 0px 0px 0px;width:150px; color:White }
+#menu li ul li ul {list-style:none;margin:0 0 0 0;}	
+#menu li ul li ul li {float:left; display:block;text-align:center; padding:0 0 0 0;color:#FFFFFF; text-decoration:none;background:#5C0007; list-style-image:none; width:150px; margin:0 0 0 0;  }
+#menu li ul li ul li a {font:12px "PT Sans", Arial;position:relative;padding:8px 0px 8px 0px;margin:0px 0px 0px 0px;float:none;text-align:left;width:150px; list-style-image:none; text-align:center;}
+#menu li ul li ul li:hover {background:#7A1C23;padding:0px 0px 0px 0px;margin:0px 0px 0px 0px;width:150px;color:White}
+/*
+.c_menu ul.dropdown{width:516px;height:52px;list-style:none;margin:0;padding:0; }
+ul.dropdown ul{display:none;z-index:10;}
+ul.dropdown li{float: left;}
+ul.dropdown li:hover{position:relative;}
+ul.dropdown li:hover>ul{display:block;}
+ul.dropdown li a{width:86px; color:#cccccc; text-align:center; text-decoration:none; line-height:36px; display:block;}
+ul.dropdown li a:hover,ul.dropdown li:hover>a{color:#fff; background-image:url(../images/hover.png); min-width:86px; height:34px; max-width:210px; width:auto }
+ul.dropdown ul li a,ul.dropdown ul li>a{color:#fff; background-image:url(../images/hover.png); min-width:100px; height:34px; width:150px; float:left }
+ul.dropdown ul li a:hover,ul.dropdown ul li:hover>a{color:#fff; background-image:url(../images/hover.png); min-width:100px; height:34px; width:150px; float:left }
+
+ul.dropdown ul{position:absolute;left:0;top:34px;width:150px;margin:0;padding:0;
+	background:#e8e8e8 url(../images/menu_center.png);list-style:none;border-top-color: #605e5e;border-right-color: #605e5e;border-left-color: #605e5e;border-bottom-color: #605e5e;border-top-style: solid;border-right-style: solid;border-bottom-style: solid;border-left-style: solid;}
+*/	
+/*---------------Register Company--------------------*/	
+.r_company{color:#898a8e;  float:left}
+.m_inpt{float:left; background-image:url(../images/textbox.png); width:217px; height:29px; padding-left:10px; border:0; color:#898a8e}
+.m_drop{float:left;  width:212px;height:20px;margin-top:4px;  border:0; background-color:transparent; color:#898a8e}
+.txt_top{float:left; background-image:url(../images/txt_top.png); width:227px; height:12px;}
+.txt_mdl{float:left; background-image:url(../images/txt_middle.png); width:217px; height:auto; padding-left:10px;}
+.txt_area{border:0; background-color:transparent; max-width:208px; width:205px; color:#898a8e}
+.txt_btm{float:left; background-image:url(../images/txt_bottom.png); width:227px; height:11px;}
+.l_btn{float:left; background-image:url(../images/btn_left.png); width:15px; height:30px;}
+.r_btn{float:left; background-image:url(../images/btn_right.png); width:15px; height:30px;}
+.clear, .add_s{float:left;width:50px; background-image:url(../images/btn_center.png); height:30px; cursor:pointer; color:#898a8e;}
+.add_s{width:85px}
+.clear:hover, .add_s:hover{color:Black}
+
+/*---------------Register Company--------------------*/	
+.txt_left{float:left!important; background-image:url(../images/txt_left.png); width:10px; height:29px;}
+.txt_center{float:left!important; background-image:url(../images/txt_center.png); height:29px;}
+.txt_right{float:left!important; background-image:url(../images/txt_right.png); width:10px; height:29px;}
+.txt, .txt1{background-color:transparent; margin-top:6px; line-height:18px;}
+.small-txt{background-color:transparent;  padding-left:5px; line-height:18px;background-image:url(../images/small-textbox.png); width:107px; height:29px;}
+.main_btn{background-image:url(../images/_btn.png); width:83px; height:30px; cursor:pointer; background-color:transparent}
+.txt1{float:left}
+/*---------------Test Request Confirmation--------------------*/	
+.link1 a{color:#4d9ab8}
+.link1 a:hover{color:Black }
+
+/*---------------Price List Details--------------------*/	
+#overlay_form1{position:absolute; margin-top:3%; margin-left:1%; border: 5px solid #8bc3d9;padding: 15px;background: white;width: auto;height: auto; -webkit-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), 0 0 60px rgba(0, 0, 0, 0.1) inset;
+-moz-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 0, 0, 0.1) inset; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 0, 0, 0.1) inset;}
+#close{float:right;}
+
+.gridhead{position:static;height:50px;width:auto;  background:white}
+.gridrow{ margin-top:50px; overflow:auto }
+.table-head{background-image:url(../images/txt_center.png); width:100%; color:#222222; }
+table th {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	font-weight: bold;
+	color: #222222;	
+	line-height:30px;
+	text-align:center;
+	background:url(../images/menu_center.png);
+}
+.heading{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	font-weight: bold;
+	color: #222222;	
+	line-height:30px;
+	text-align:center;
+	background:url(../images/menu_center.png); 
+	border-bottom:1px solid #cccccc;
+}
+.content-table{background:rgba(255,255,255,.5); border:1px solid #cccccc; margin:0; padding:0; -webkit-box-shadow: 0 8px 6px -6px #6ebece;
+	   -moz-box-shadow: 0 8px 6px -6px #6ebece;
+	        box-shadow: 0 8px 6px -6px #6ebece; }
+.content-table table td{padding:5px 0}
+.lnkbtn{color:#6ebece; font-weight:bold}
+.lnkbtn:hover{color:#3a2b79}
+
+@media screen and (max-width:1280px)
+{
+    .login{margin:7% 7% 0 0;
+    }
+    
+    

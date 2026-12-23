@@ -1,0 +1,132 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data;
+using System.Configuration;
+using System.Text;
+using GMCLab_BL;
+
+public partial class Transactions_VerifyTestServices : System.Web.UI.Page
+{
+    Lab_BL objLab = new Lab_BL();
+    Lab_BL objLDM = new Lab_BL(ConfigurationManager.ConnectionStrings["ConnstringLab"].ToString());
+    Common_BL objComm = new Common_BL();
+    private string Location;
+    private long VisitID;
+    private short PType;
+    private long RequestId;
+    private int SubdeptId;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        Location = ConfigurationManager.AppSettings["LabLocation"].ToString();
+        VisitID = Convert.ToInt64(Request["Vid"]);
+        PType = Convert.ToInt16(Request["PType"]);
+        RequestId = Convert.ToInt64(Request["RId"]);
+        SubdeptId = Convert.ToInt32(Request["sid"]);
+        if (Session["UserId"] == null)
+        {
+            ClientScript.RegisterStartupScript(this.GetType(), "close", "<script>window.close();</script>");
+        }
+        objComm.UserId = Session["UserId"].ToString();
+        objComm.FileName = "Transactions/VerifyTest.aspx";
+        if (!objComm.CheckUserRights())
+        {
+            Response.Redirect("../Exception.aspx?msgid=2");
+        }
+        if (!IsPostBack)
+        {
+            if (Request["success"] != null)
+            {
+                if (Request["success"].ToString() == "1")
+                {
+                    ClientScript.RegisterStartupScript(this.GetType(), "reload", "<script>window.opener.location.reload(false);</script>");
+                    lblMessage.Text = "Verified successfully";
+                }
+                else
+                    lblMessage.Text = "Error occured while doing verfication..";
+            }
+            fillPatient();
+            fillTestResult();
+        }
+    }
+    private void fillTestResult()
+    {
+        objLab.Location = Location;
+        objLab.PatientType = PType;
+        objLab.RequestId = RequestId;
+        objLab.VisitId = VisitID;
+        objLab.SubDeptId = SubdeptId;
+        DataTable dt = objLab.LN_GetApprovedServices();
+        gvApproved.DataSource = dt;
+        gvApproved.DataBind();
+        lblRequestNo.Text = objLab.RequestId.ToString();
+        
+        DataRow dr = objLab.LN_ServiceStatus();
+        lblServices.Text = dr["TotService"].ToString();
+        lblApproved.Text = dr["TotApproved"].ToString();
+        lblVerified.Text = dr["TotVerified"].ToString();
+        lblPrinted.Text = dr["TotPrinted"].ToString();
+
+    }
+    private void fillPatient()
+    {
+        objLab.Location = Location;
+        objLab.VisitId = VisitID;
+        objLab.PatientType = PType;
+        if (PType == 1)
+        {
+            lblVisitDateHeader.Text = "Admission Date";
+            lblVisitNoHeader.Text = "Inpatient No";
+        }
+        else if (PType == 2)
+        {
+            lblVisitDateHeader.Text = "Visit Date";
+            lblVisitNoHeader.Text = "Visit No";
+        }
+        else
+        {
+            lblVisitDateHeader.Text = "Visit Date";
+            lblVisitNoHeader.Text = "Direct Reg No";
+        }
+        DataRow drPatient = objLab.LN_PatientDetails();
+        lblpname.Text = drPatient["PatientName"].ToString();
+        lbldoctor.Text = drPatient["Doctor"].ToString();
+        lblvisitdate.Text = string.Format("{0:dd-MM-yyyy}", Convert.ToDateTime(drPatient["VisitDate"]));
+        lblvisitid.Text = drPatient["VisitNo"].ToString();
+        lblcompany.Text = drPatient["Company"].ToString();
+        lblHospitalNo.Text = drPatient["PatientNo"].ToString();
+    }
+
+    protected void gvApproved_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+
+        if (e.CommandName == "ViewResult")
+        {
+            objLab.Location = Location;
+            GridViewRow gvr = (GridViewRow)((LinkButton)e.CommandSource).Parent.Parent;
+            objLab.ServiceId = Convert.ToInt32(((HiddenField)gvr.FindControl("hdServiceCode")).Value);
+            objLab.RequestId = Convert.ToInt64(((HiddenField)gvr.FindControl("hdRequestId")).Value);
+            objLab.PvrId = Convert.ToInt64(((HiddenField)gvr.FindControl("hdPvrId")).Value);
+            objLab.SubDeptId = Convert.ToInt32(((HiddenField)gvr.FindControl("hdSubdeptId")).Value);
+            if (Convert.ToInt16(((HiddenField)gvr.FindControl("hdIsCulture")).Value) == 1)
+            {
+                Response.Redirect("CultureResult.aspx?Vid=" +VisitID.ToString() + "&PType=" +PType.ToString()
+                    + "&RId=" + objLab.RequestId.ToString() + "&SId=" + objLab.ServiceId.ToString() + "&pvrid=" + objLab.PvrId.ToString() + "&subid=" + objLab.SubDeptId.ToString() + "&hod=0");
+            }
+            else if (Convert.ToInt16(((HiddenField)gvr.FindControl("hdNonDes")).Value) > 0)
+            {
+                Response.Redirect("NonDescriptiveResult.aspx?Vid=" + VisitID.ToString() + "&PType=" + PType.ToString()
+                    + "&RId=" + objLab.RequestId.ToString() + "&SId=" + objLab.ServiceId.ToString() + "&pvrid=" + objLab.PvrId.ToString() + "&subid=" + objLab.SubDeptId.ToString() + "&hod=0");
+            }
+            else
+            {
+                Response.Redirect("DescriptiveResult.aspx?Vid=" + VisitID.ToString() + "&PType=" + PType.ToString()
+                    + "&RId=" + objLab.RequestId.ToString() + "&SId=" + objLab.ServiceId.ToString() + "&pvrid=" + objLab.PvrId.ToString() + "&subid=" + objLab.SubDeptId.ToString() + "&hod=0");
+            }
+        }
+
+    }
+
+}

@@ -1,0 +1,143 @@
+﻿/*-------------------------------------------------------------/*
+	Aafiya TPA Service
+	- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+	Description:	Aafiya TPA Service
+	Filename:		Aafiya.css
+	Author:         Aneeshkumar KV 
+    Version:        3
+	Date:			September 26, 2012
+	CSS             level 3
+	
+/*-------------------------------------------------------------*/
+
+@font-face {
+	font-family: 'PT Sans"';
+	src: url('fonts/PT Sans.eot');
+	src: local('PT Sans'), local('PT Sans'), url('fonts/PT Sans.ttf') format('truetype');}
+	
+html {height:100%; width:100%;}
+body{margin:0px;padding:0px;}
+
+h1{ font: bold 16px Arial, Helvetica, sans-serif; text-align:center; color:#625944;  height:31px; padding:3px 0px 5px 38px; margin:0px ; }
+
+
+.outer{width:100%;  margin:0px auto 0px auto; padding:0px; overflow:hidden; }
+
+/*-----------------------Header Section page   start-------------------------*/
+.header{width:100%; margin:0px 0px 0px 0px; padding:0px; float:left; height:110px; background:#fff  }
+.header .logo{ width:120px; height:101px; margin:10px 0px 0px 10px; padding:0px; float:left; border:none!important; }
+.header .logo a{border:none!important }
+.header .logo a:hover{border:none!important }
+.header .top_icon{ width:330px; height:auto; margin:20px 10px 0px 0px; padding:0px ; float:right; font:20px "PT Sans", Arial; color:#bd9952; }
+.header .top_icon .welcome{ width:250px; height:30px; margin:0px 0px 0px 47px ; 
+padding:0px; float:right; text-align:right; font: bold 13px "PT Sans", Arial; color:#bd9952; }
+
+.header .top_icon .logout{ width:76px; height:29px; margin:0px ; padding:0px ; float:right; font:20px "PT Sans", Arial; color:#bd9952; }
+.header .top_icon .thumbay_logo a{  padding:0px ;font:20px "PT Sans", Arial; color:#bd9952; border:none }
+
+
+.banner{width:990px;float:left;margin:0px ; padding:0px;height:341px;  }
+.banner_bottom{width:990px;float:left;margin:0px ; padding:0px;height:28px; background:url(../Image/banner_bg.jpg) no-repeat  }
+
+.menu{width:100%; margin:0px ; padding:0px 0px 0px 0px; float:left;  }
+.menu ul {list-style:none;padding:0;margin:0 0 0 0;}
+.menu li{float:left; display:block;	text-align:center;padding: 10px 0 10px 0; margin:0 0 0 0; color:#FFFFFF; text-decoration:none;background:#062C2F; list-style-image:none; width:150px; border:1px solid white;}
+.menu li a {font:12px "PT Sans", Arial;color: #FFFFFF;display:block;outline:0;text-decoration:none;padding: 0px 8px 0px 8px;width:150px; }
+.menu li:hover { color:#FCFAFA; background:#166267; width:150px;}
+.menu li ul {list-style:none; margin:0 0 0 0;}
+.menu li ul li {float:left; display:block;	text-align:center;padding:0 0 0 0; color:#FFFFFF; text-decoration:none;background:#0D3E41; width:150px; margin:0 0 0 0;list-style: none; }
+.menu li ul li a {font:12px "PT Sans", Arial;position:relative;padding:8px 0px 8px 0px;margin:0px 0px 0px 0px;float:none;text-align:left;width:150px; list-style-image:none; text-align:center;}
+.menu li ul li:hover {background:#166267;padding:0px 0px 0px 0px;margin:0px 0px 0px 0px;width:150px;}
+.menu li ul li ul {list-style:none;margin:0 0 0 0;}	
+.menu li ul li ul li {float:left; display:block;text-align:center; padding:0 0 0 0;color:#FFFFFF; text-decoration:none;background:#0D3E41; list-style-image:none; width:150px; margin:0 0 0 0;  }
+.menu li ul li ul li a {font:12px "PT Sans", Arial;position:relative;padding:8px 0px 8px 0px;margin:0px 0px 0px 0px;float:none;text-align:left;width:150px; list-style-image:none; text-align:center;}
+.menu li ul li ul li:hover {background:#166267;padding:0px 0px 0px 0px;margin:0px 0px 0px 0px;width:150px;}
+
+
+
+.abt_banner{width:990px;float:left;margin:0px ; padding:0px;height:251px;  }
+
+
+
+img{ border-style: none;
+	border-color: inherit;
+	border-width: medium;
+	height: 13px;
+	width: 21px;
+}
+/*-----------------------Header Section page   end-------------------------*/
+
+
+
+/*-----------------------Main Section page   start-------------------------*/
+
+.main{ width:100%; float:left; margin:0px 0px 0px 0px ; padding:0px 0px 5px 0px ; height:100%;background:url(../Image/m_bg.jpg) repeat; }
+.main .main_section{ width:100%; float:left; margin:0px 0px 0px 0px; padding:0px; height:auto;background:url(../Image/grid_pat.png) repeat; }
+.main .main_section .main_center{ width:100%; height:100%}
+
+.main .main_section .main_center .why_choose{width:363px;float:left;margin:0px;padding:0px;height:179px;  }
+.main .main_section .main_center .why_choose .heading{width:280px;float:left;margin:5px 30px 10px 8px ; padding:0px 20px 0px 0px;height:32px; font:20px "PT Sans", Arial; color:#704f15; background:url(../Image/arrow.jpg) 180px 10px no-repeat  }
+.main .main_section .main_center .why_choose .contant{width:363px;float:left;margin:0px;padding:0px;height:auto; font:11px/17px Tahoma, Arial; color:#765b2e  }
+.main .main_section .main_center .why_choose .readmore{width:150px;float:left;margin:5px 0px 0px 0px ;padding:0px;height:20px; font:11px/17px Tahoma, Arial; color:#e67c00; background:url(../Image/arrow1.jpg) 130px 5px no-repeat  }
+.main .main_section .main_center .why_choose .readmore a{font:11px/17px Tahoma, Arial; color:#e67c00; text-decoration:none}
+.main .main_section .main_center .why_choose .readmore a:hover{font:11px/17px Tahoma, Arial; color:#b80004; text-decoration:none}
+
+
+.main .main_section .main_center .our_ser{width:355px;float:left;margin:0px 0px 0px 10px ;padding:0px;height:179px;  }
+.main .main_section .main_center .our_ser .heading{width:280px;float:left;margin:5px 30px 10px 0px ; padding:0px 20px 0px 0px;height:32px; font:20px "PT Sans", Arial; color:#704f15; background:url(../Image/arrow.jpg) 180px 10px no-repeat  }
+.main .main_section .main_center .our_ser .contant{width:355px;float:left;margin:0px ;padding:0px;height:auto; font:11px/17px Tahoma, Arial; color:#765b2e  }
+.main .main_section .main_center .our_ser .readmore{width:150px;float:left;margin:12px 0px 0px 0px ;padding:0px;height:20px; font:11px/17px Tahoma, Arial; color:#e67c00; background:url(../Image/arrow1.jpg) 115px 5px no-repeat  }
+.main .main_section .main_center .our_ser .readmore a{font:11px/17px Tahoma, Arial; color:#e67c00; text-decoration:none}
+.main .main_section .main_center .our_ser .readmore a:hover{font:11px/17px Tahoma, Arial; color:#b80004; text-decoration:none}
+
+
+
+.main .main_section .main_center .news{width:200px;float:left;margin:0px 0px 0px 10px ;padding:0px;height:179px;  }
+.main .main_section .main_center .news .heading{width:150px;float:left;margin:5px 30px 0px 0px ; padding:0px 20px 0px 0px;height:32px; font:20px "PT Sans", Arial; color:#704f15; background:url(../Image/arrow.jpg) 150px 10px no-repeat  }
+.main .main_section .main_center .news .contant{width:190px;float:left;margin:0px ;padding:0px  0px 5px 0px;height:auto; font:11px/20px Tahoma, Arial; color:#765b2e ;border-bottom:1px dotted #bfaf94 }
+
+.main .main_section .main_center .news .contant a{ font:11px/17px Tahoma, Arial; color:#765b2e ; text-decoration:none }
+.main .main_section .main_center .news .contant a:hover{ font:11px/17px Tahoma, Arial; color:#e99301 ; text-decoration:none }
+
+.main .main_section .main_center .news .contant1{width:190px;float:left;margin:0px ;padding:5px  0px 5px 0px;height:auto; font:11px/17px Tahoma, Arial; color:#765b2e ; }
+
+.main .main_section .main_center .news .contant1 a{ font:11px/17px Tahoma, Arial; color:#765b2e ; text-decoration:none }
+.main .main_section .main_center .news .contant1 a:hover{ font:11px/17px Tahoma, Arial; color:#e99301 ; text-decoration:none }
+
+
+
+.main .main_section .main_center1{ width:952px; float:left; margin:11px 0px 0px 0px; padding:0px 0px 5px 15px; height:auto; background:#fff ; border-top:1px solid #bfaf94}
+.main .main_section .main_center1 .type{width:720px;float:left;margin:0px;padding:0px;height:170px;  }
+.main .main_section .main_center1 .type .heading{width:280px;float:left;margin:10px 30px 10px 8px ; padding:0px 20px 0px 0px;height:32px; font:20px "PT Sans", Arial; color:#704f15; background:url(../Image/arrow.jpg) 180px 10px no-repeat  }
+.main .main_section .main_center1 .type .contant{width:710px;float:left;margin:0px;padding:0px;height:auto; font:11px/19px Tahoma, Arial; color:#765b2e  }
+.main .main_section .main_center1 .type .contant .readmore{width:150px;float:left;margin:5px 0px 0px 0px ;padding:0px;height:20px; font:11px/17px Tahoma, Arial; color:#e67c00; background:url(../Image/arrow1.jpg) 130px 5px no-repeat  }
+.main .main_section .main_center1 .type .contant .readmore a{font:11px/17px Tahoma, Arial; color:#e67c00; text-decoration:none}
+.main .main_section .main_center1 .type .contant .readmore a:hover{font:11px/17px Tahoma, Arial; color:#b80004; text-decoration:none}
+
+
+.main .main_section .main_center1 .call{width:218px;float:left;margin:0px 0px 0px 13px ;padding:0px;height:auto;  }
+.main .main_section .main_center1 .call .contant{width:218px;float:left;margin:0px ;padding:0px 0px 5px 0px;height:auto; font:11px/17px Tahoma, Arial; color:#765b2e ; }
+
+
+/*-----------------------Main Section page   end-------------------------*/
+
+
+/*-----------------------Footer Section page   start-------------------------*/
+
+.footer{ width:990px; height:116px; float:left;margin:0px 0px 0px 0px; padding:0px;background:url(../Image/footer_bg.jpg) 0px 0px no-repeat}
+.footer .copy_right{width:990px;height:45px;font:11px/20px Tahoma, Arial;color:#472d02;margin:20px 0px 0px 0px;padding:0px;text-align:center}
+.footer .copy_right a{ font:11px/20px Tahoma, Arial;color:#472d02; text-decoration:none}
+.footer .copy_right a:hover{font:11px/20px Tahoma, Arial;color:#c4000d; text-decoration:none}
+
+/*-----------------------Footer Section page   End-------------------------*/
+
+.main .main_section .abt_center{ width:952px; float:left; margin:11px 0px 0px 0px; padding:0px 0px 10px 15px; height:auto; background:#fff ; border-bottom:1px solid #bfaf94}
+.main .main_section .abt_center .type{width:940px;float:left;margin:0px;padding:0px;height:auto;  }
+.main .main_section .abt_center .type .heading{width:280px;float:left;margin:10px 30px 10px 8px ; padding:0px 20px 0px 0px;height:32px; font:20px "PT Sans", Arial; color:#704f15; background:url(../Image/arrow.jpg) 180px 10px no-repeat  }
+.main .main_section .abt_center .type .contant{width:930px;float:left;margin:0px;padding:0px;height:auto; font:11px/19px Tahoma, Arial; color:#765b2e  }
+
+
+
+.logout{width:150px;float:right;margin:25px 30px 0px 0px ;padding:0px;height:20px; font:16px/17px Tahoma, Arial; color:#fff;   }
+.logout a{font:11px/17px Tahoma, Arial; color:#fff; text-decoration:none}
+.logout a:hover{font:11px/17px Tahoma, Arial; color:#001011; text-decoration:none}

@@ -1,0 +1,105 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="EditTestServices.aspx.cs" Inherits="Transactons_EditTestServices" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+    <link href="../Style/MyStyle.css" rel="stylesheet" type="text/css" />
+    <title>GMC LABORATORY</title>
+   <script type="text/javascript">
+       function verify() {
+           return confirm('Do You Want to Update this Lab Result?');
+       }
+   </script>
+</head>
+<body>
+      <form id="form1" runat="server">
+    <div class="text">
+    <center>
+        <table width="100%">
+        <tr>
+            <td class="heading">
+            LABORATORY TEST RESULT EDIT</td>
+        </tr>
+        <tr><td class="msg"><asp:Label ID="lblMessage" runat="server"></asp:Label></td></tr>
+        <tr>
+            <td>
+            <table style="text-align:left; width:90%; border:1px solid gray;">
+            <tr><td style="width:22.5%"><b>Patient Name</b></td><td style="width:22.5%"><b>
+             <asp:Label ID="lblVisitNoHeader" runat="server" Text="Visit No"></asp:Label>
+            </b></td><td style="width:22.5%"><b>Doctor</b></td><td style="width:22.5%"><b>
+            <asp:Label ID="lblVisitDateHeader" runat="server" Text="Visit Date"></asp:Label></b></td></tr>
+            <tr><td><asp:Label ID="lblpname" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lblvisitid" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lbldoctor" runat="server"></asp:Label></td>
+            <td> <asp:Label ID="lblvisitdate" runat="server"></asp:Label></td></tr>
+            <tr><td><b>Hospital No</b></td><td><b>Lab Id</b></td><td><b>Company</b></td><td></td></tr>
+            <tr><td><asp:Label ID="lblHospitalNo" runat="server"></asp:Label></td>
+            <td> <asp:Label ID="lblRequestNo" runat="server"></asp:Label></td>
+            <td><asp:Label ID="lblcompany" runat="server"></asp:Label></td>
+            <td></td></tr>
+            </table>
+            </td>
+        </tr>
+         <tr><td align="right" style="padding-right:5%">
+        <br />
+        <table>
+        <tr><td><b>Total Services</b></td><td>:</td><td>
+        <asp:Label ID="lblServices" runat="server"></asp:Label>
+        </td></tr>
+         <tr><td><b>Total Approved</b></td><td>:</td><td>
+        <asp:Label ID="lblApproved" runat="server"></asp:Label>
+        </td></tr>
+         <tr><td><b>Total Verified</b></td><td>:</td><td>
+        <asp:Label ID="lblVerified" runat="server"></asp:Label>
+        </td></tr>
+         <tr><td><b>Total Printed</b></td><td>:</td><td>
+        <asp:Label ID="lblPrinted" runat="server"></asp:Label>
+        </td></tr>
+        </table>
+         <br />
+            
+            </td></tr>
+
+            <tr>
+            <td align="center">
+            <div>
+               <asp:GridView ID="gvApproved" runat="server" AutoGenerateColumns="False" 
+        onrowcommand="gvApproved_RowCommand" Width="90%" DataKeyNames="lid">
+        <Columns>
+            <asp:BoundField DataField="subdeptname" HeaderText="Sub Department" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="350px" />
+             <asp:BoundField DataField="servicename" HeaderText="Test Name" ItemStyle-HorizontalAlign="Left"/>
+              
+            <asp:TemplateField ItemStyle-Width="25px">
+            <ItemTemplate>
+                <asp:HiddenField ID="hdRequestId" Value='<%#Eval("lid") %>'  runat="server" />
+                <asp:HiddenField ID="hdServiceCode" Value='<%#Eval("serviceid") %>'  runat="server" />
+                <asp:HiddenField ID="hdVisitType" Value='<%#Eval("VisitType") %>'  runat="server" />
+                <asp:HiddenField ID="hdPvrId" Value='<%#Eval("pvrid") %>'  runat="server" />
+                <asp:HiddenField ID="hdNonDes" Value='<%#Eval("NonDes") %>'  runat="server" />
+                 <asp:HiddenField ID="hdIsCulture" Value='<%#Eval("IsCulture") %>'  runat="server" />
+                 <asp:HiddenField ID="hdSubdeptId" Value='<%#Eval("subdeptid") %>'  runat="server" />
+                <asp:LinkButton ID="lnkView" runat="server" CommandName="ViewResult">View</asp:LinkButton>
+            </ItemTemplate>
+            </asp:TemplateField>
+           
+        </Columns>
+        <HeaderStyle Height="25px" />
+       </asp:GridView>
+               
+            </div>
+            </td>
+        </tr>
+        <tr>
+            
+            <td align="center">
+                &nbsp;
+                </td>
+        </tr>
+        </table>
+    </center>
+    </div>
+    </form>
+</body>
+</html>
